@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <title>San Andreas RPG</title>
+  </head>
+  <body>
+    <main id="app">
+      <section id="auth" class="auth-shell">
+        <div class="auth-card">
+          <div class="eyebrow">LOS SANTOS • ROLEPLAY</div>
+          <h1>San Andreas <span>RPG</span></h1>
+          <div class="auth-tabs">
+            <button id="auth-login-tab" class="auth-tab active" onclick="setAuthMode('login')">Logowanie</button>
+            <button id="auth-register-tab" class="auth-tab" onclick="setAuthMode('register')">Rejestracja</button>
+          </div>
+          <h2 id="auth-title" class="auth-title">Zaloguj się</h2>
+          <p id="auth-description" class="muted">Zaloguj się, aby wrócić do miasta.</p>
+          <div class="form">
+            <label
+              >Login<input
+                id="username"
+                maxlength="24"
+                autocomplete="username"
+                placeholder="np. Jan_Kowalski"
+            /></label>
+            <label
+              >Hasło<input
+                id="password"
+                type="password"
+                maxlength="72"
+                autocomplete="current-password"
+                placeholder="Minimum 8 znaków"
+            /></label>
+            <label id="confirm-password-wrap" class="hidden"
+              >Powtórz hasło<input
+                id="confirm-password"
+                type="password"
+                maxlength="72"
+                autocomplete="new-password"
+                placeholder="Wpisz hasło ponownie"
+            /></label>
+            <div class="button-row">
+              <button id="auth-submit" class="primary" onclick="auth()">Zaloguj się</button>
+            </div>
+            <div id="auth-message" class="message"></div>
+          </div>
+        </div>
+      </section>
+      <section id="player-panel" class="player-panel hidden">
+        <header class="player-panel-header">
+          <div>
+            <div class="eyebrow">PANEL GRACZA • F1</div>
+            <h1 id="player-panel-name">Twoja postać</h1>
+            <p class="muted">Skróty do najważniejszych informacji i systemów.</p>
+          </div>
+          <div class="player-panel-header-actions">
+            <button class="secondary" onclick="openDashboardPage('overview')">Otwórz dashboard · F5</button>
+            <button class="icon-button" onclick="closeUI()" title="Zamknij">×</button>
+          </div>
+        </header>
+        <div class="player-panel-stats">
+          <article class="stat-card"><div><small>GOTÓWKA</small><strong id="panel-cash">0,00 zł</strong></div></article>
+          <article class="stat-card"><div><small>BANK</small><strong id="panel-bank">0,00 zł</strong></div></article>
+          <article class="stat-card"><div><small>POZIOM / XP</small><strong id="panel-level">1</strong><small id="panel-experience">0 XP</small></div></article>
+          <article class="stat-card"><div><small>FRAKCJA</small><strong id="panel-faction">Cywil</strong></div></article>
+          <article class="stat-card"><div><small>PRYWATNE POJAZDY</small><strong id="panel-vehicles">0</strong></div></article>
+          <article class="stat-card"><div><small>PRAWO JAZDY B</small><strong id="panel-license">Brak</strong></div></article>
+        </div>
+        <div class="player-panel-actions">
+          <button class="quick-card" onclick="openDashboardPage('inventory')"><span>▤</span><strong>Ekwipunek</strong><small>Sprawdź i użyj przedmiotów</small></button>
+          <button class="quick-card" onclick="openDashboardPage('vehicles')"><span>▰</span><strong>Pojazdy</strong><small>Garaż, stan i giełda</small></button>
+          <button class="quick-card" onclick="openDashboardPage('jobs')"><span>▣</span><strong>Prace</strong><small>Wybierz zlecenie</small></button>
+          <button class="quick-card" onclick="openDashboardPage('licenses')"><span>▱</span><strong>Licencje</strong><small>Prawo jazdy i uprawnienia</small></button>
+          <button class="quick-card" onclick="openDashboardPage('factions')"><span>✚</span><strong>Frakcje</strong><small>Podania i służby publiczne</small></button>
+          <button class="quick-card" onclick="openDashboardPage('help')"><span>?</span><strong>Pomoc</strong><small>Komendy i instrukcje</small></button>
+        </div>
+      </section>
+      <section id="admin-panel" class="admin-panel hidden">
+        <header class="admin-panel-header">
+          <div>
+            <div class="eyebrow">STREFA ZARZĄDZANIA • P</div>
+            <h1>Panel administratora</h1>
+            <p class="muted">Narzędzia moderacji i zarządzania serwerem.</p>
+          </div>
+          <div class="player-panel-header-actions">
+            <button class="secondary" onclick="openDashboardPage('overview')">Dashboard · F5</button>
+            <button class="icon-button" onclick="closeUI()" title="Zamknij">×</button>
+          </div>
+        </header>
+        <div id="admin-panel-content" class="admin-panel-content"></div>
+      </section>
+      <section id="dashboard" class="dashboard hidden">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark">SA</span>
+            <div>
+              <strong>San Andreas RPG</strong><small>Życie w Los Santos</small>
+            </div>
+          </div>
+          <div class="player-summary">
+            <div>
+              <small>POSTAĆ</small><strong id="username-label">—</strong>
+            </div>
+            <div>
+              <small>GOTÓWKA</small><strong id="money-label">0,00 zł</strong>
+            </div>
+            <button class="icon-button" onclick="closeUI()" title="Zamknij">
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="layout">
+          <nav class="sidebar">
+            <button class="nav active" data-page="overview">
+              ⌂ <span>Postać</span>
+            </button>
+            <button class="nav" data-page="jobs">▣ <span>Prace</span></button>
+            <button class="nav" data-page="activities">✦ <span>Aktywności</span></button>
+            <button class="nav" data-page="achievements">★ <span>Osiągnięcia</span></button>
+            <button class="nav" data-page="dispatch">☎ <span>Zgłoszenia 911</span></button>
+            <button class="nav" data-page="law">⚖ <span>Poszukiwani</span></button>
+            <button class="nav" data-page="inventory">
+              ▤ <span>Ekwipunek</span>
+            </button>
+            <button class="nav" data-page="phone">☎ <span>Telefon</span></button>
+            <button class="nav" data-page="vehicles">
+              ▰ <span>Pojazdy</span>
+            </button>
+            <button class="nav" data-page="vehicleMarket">⇄ <span>Giełda</span></button>
+            <button class="nav" data-page="fuel">⛽ <span>Paliwo</span></button>
+            <button class="nav" data-page="bank">＄ <span>Bank</span></button>
+            <button class="nav" data-page="properties">⌂ <span>Nieruchomości</span></button>
+            <button class="nav" data-page="organization">◈ <span>Organizacja</span></button>
+            <button class="nav" data-page="factions">
+              ✚ <span>Frakcje</span>
+            </button>
+            <button class="nav" data-page="licenses">
+              ▱ <span>Prawo jazdy</span>
+            </button>
+            <button class="nav" data-page="shops">⌂ <span>Sklepy</span></button>
+            <button class="nav" data-page="help">? <span>Pomoc</span></button>
+            <button id="admin-nav" class="nav hidden" data-page="admin">
+              ⚙ <span>Administracja</span>
+            </button>
+            <div class="sidebar-hint">
+              <kbd>F1</kbd> Panel gracza<br /><kbd>F5</kbd> Dashboard<br /><kbd>P</kbd> Administracja
+            </div>
+          </nav>
+          <section class="content">
+            <div id="page-overview" class="page">
+              <div class="welcome">
+                <div>
+                  <div class="eyebrow">WITAJ W MIEŚCIE</div>
+                  <h2 id="welcome-name">Twoja historia zaczyna się tutaj.</h2>
+                  <p class="muted">
+                    Pracuj, rozwijaj postać i buduj własne życie w Los Santos.
+                  </p>
+                </div>
+                <div class="level-badge">
+                  <small>POZIOM</small><strong id="level-label">1</strong
+                  ><span id="exp-label">0 XP</span>
+                </div>
+              </div>
+              <div class="stats-grid">
+                <article class="stat-card">
+                  <span class="stat-icon blue">＄</span>
+                  <div>
+                    <small>Saldo konta</small
+                    ><strong id="overview-money">0,00 zł</strong>
+                  </div>
+                </article>
+                <article class="stat-card">
+                  <span class="stat-icon green">▰</span>
+                  <div>
+                    <small>Prywatne pojazdy</small
+                    ><strong id="vehicle-count">0</strong>
+                  </div>
+                </article>
+                <article class="stat-card">
+                  <span class="stat-icon orange">✚</span>
+                  <div>
+                    <small>Frakcja</small
+                    ><strong id="faction-label">Cywil</strong>
+                  </div>
+                </article>
+                <article class="stat-card">
+                  <span class="stat-icon purple">▱</span>
+                  <div>
+                    <small>Prawo jazdy B</small
+                    ><strong id="license-label">Brak</strong>
+                  </div>
+                </article>
+              </div>
+              <div class="section-heading">
+                <div>
+                  <h3>Szybki start</h3>
+                  <p class="muted">Wybierz, co chcesz zrobić</p>
+                </div>
+              </div>
+              <div class="quick-grid">
+                <button class="quick-card" onclick="navigate('jobs')">
+                  <span>▣</span><strong>Znajdź pracę</strong
+                  ><small>9 różnych zajęć</small>
+                </button>
+                <button class="quick-card" onclick="navigate('licenses')">
+                  <span>▱</span><strong>Zdaj prawo jazdy</strong
+                  ><small>Egzamin praktyczny kat. B</small>
+                </button>
+                <button class="quick-card" onclick="navigate('vehicles')">
+                  <span>▰</span><strong>Garaż</strong
+                  ><small>Własne pojazdy</small>
+                </button>
+              </div>
+            </div>
+            <div id="page-jobs" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">ZARABIAJ I ZDOBYWAJ DOŚWIADCZENIE</div>
+                  <h2>Prace dorywcze</h2>
+                  <p class="muted">
+                    Podejdź do punktu pracy wskazanego na mapie, aby rozpocząć.
+                  </p>
+                </div>
+                <button
+                  id="stop-job"
+                  class="danger hidden"
+                  onclick="send('stopJob')"
+                >
+                  Zakończ pracę
+                </button>
+              </div>
+              <div id="jobs-list" class="cards-grid"></div>
+            </div>
+            <div id="page-inventory" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">TWOJE PRZEDMIOTY</div>
+                  <h2>Ekwipunek</h2>
+                  <p class="muted">Przedmioty postaci są zapisane na koncie.</p>
+                </div>
+              </div>
+              <div id="inventory-list" class="item-list"></div>
+            </div>
+            <div id="page-phone" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">ŁĄCZNOŚĆ MIEJSKA</div>
+                  <h2>Telefon i wiadomości</h2>
+                  <p class="muted">Twój numer: <strong id="phone-number">Ładowanie…</strong> · SMS kosztuje <strong id="phone-fee">1,00 zł</strong>.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshPhone')">Odśwież</button>
+              </div>
+              <article class="help-card phone-compose">
+                <h3>Nowa wiadomość</h3>
+                <div class="phone-form">
+                  <input id="sms-recipient" inputmode="numeric" maxlength="12" placeholder="Numer odbiorcy (12 cyfr)" aria-label="Numer odbiorcy" />
+                  <textarea id="sms-message" maxlength="280" rows="3" placeholder="Treść wiadomości (do 280 znaków)" aria-label="Treść wiadomości"></textarea>
+                  <button class="primary" onclick="sendSms()">Wyślij SMS</button>
+                </div>
+              </article>
+              <div class="section-heading"><div><h3>Ostatnie wiadomości</h3><p class="muted">Historia zawiera wysłane i odebrane SMS-y.</p></div></div>
+              <div id="phone-messages" class="phone-messages"><article class="help-card"><p>Kup smartfon w sklepie 24/7, aby aktywować usługę.</p></article></div>
+            </div>
+            <div id="page-vehicles" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">WŁASNOŚĆ</div>
+                  <h2>Garaż</h2>
+                  <p class="muted">
+                    Zapisujemy pozycję oraz uszkodzenia, panele, światła, koła,
+                    kolory i ulepszenia.
+                  </p>
+                </div>
+                <button class="secondary" onclick="send('storeVehicles')">
+                  Schowaj przy garażu
+                </button>
+              </div>
+              <div class="purchase-panel">
+                <div>
+                  <strong>Salon samochodowy</strong
+                  ><small>Wymagane prawo jazdy B • 5 000,00 zł</small>
+                </div>
+                <div class="purchase-action">
+                  <input
+                    id="vehicle-model"
+                    type="number"
+                    min="400"
+                    max="611"
+                    value="400"
+                    aria-label="ID modelu"
+                  /><button
+                    class="primary"
+                    onclick="
+                      send(
+                        'buyVehicle',
+                        Number(document.getElementById('vehicle-model').value),
+                      )
+                    "
+                  >
+                    Kup model ID
+                  </button>
+                </div>
+              </div>
+              <div id="vehicles-list" class="cards-grid"></div>
+            </div>
+            <div id="page-factions" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">SŁUŻBA PUBLICZNA</div>
+                  <h2>Frakcje</h2>
+                  <p class="muted">
+                    Złóż podanie. O przyjęciu decyduje administracja.
+                  </p>
+                </div>
+              </div>
+              <div id="factions-list" class="cards-grid"></div>
+            </div>
+            <div id="page-shops" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">HANDEL W LOS SANTOS</div>
+                  <h2>Sklepy</h2>
+                  <p class="muted">
+                    Podejdź do sklepu na mapie i wybierz go poniżej.
+                  </p>
+                </div>
+              </div>
+              <div class="cards-grid">
+                <article class="store-card">
+                  <div class="store-symbol green">＄</div>
+                  <h3>Bank i bankomaty</h3>
+                  <p class="muted">Wpłacaj gotówkę, wypłacaj środki i zarządzaj saldem.</p>
+                  <button class="primary" onclick="send('openBank')">
+                    Otwórz konto bankowe
+                  </button>
+                </article>
+                <article class="store-card">
+                  <div class="store-symbol blue">24/7</div>
+                  <h3>Sklep spożywczy</h3>
+                  <p class="muted">
+                    Woda, jedzenie, apteczki i zestawy naprawcze.
+                  </p>
+                  <button class="primary" onclick="openStore('items')">
+                    Otwórz sklep
+                  </button>
+                </article>
+                <article class="store-card">
+                  <div class="store-symbol purple">✦</div>
+                  <h3>Sklep odzieżowy</h3>
+                  <p class="muted">Kupuj i zapisuj stroje swojej postaci.</p>
+                  <button class="primary" onclick="openStore('clothes')">
+                    Otwórz sklep
+                  </button>
+                </article>
+                <article class="store-card">
+                  <div class="store-symbol orange">⚙</div>
+                  <h3>Warsztat tuningowy</h3>
+                  <p class="muted">
+                    Naprawa, części i malowanie prywatnego auta.
+                  </p>
+                  <button class="primary" onclick="openStore('tuning')">
+                    Otwórz warsztat
+                  </button>
+                </article>
+              </div>
+              <div id="shop-content" class="shop-content"></div>
+            </div>
+            <div id="page-dispatch" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">POMOC I SŁUŻBY PUBLICZNE</div>
+                  <h2>Centrum zgłoszeń 911</h2>
+                  <p class="muted">Wyślij zgłoszenie ze swojej aktualnej lokalizacji. Funkcjonariusze na służbie mogą je przyjąć i pojechać na miejsce.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshDispatch')">Odśwież zgłoszenia</button>
+              </div>
+              <article class="help-card dispatch-form">
+                <h3>Nowe zgłoszenie</h3>
+                <div class="shop-control">
+                  <select id="dispatch-service" aria-label="Wybierz służbę">
+                    <option value="police">Policja</option>
+                    <option value="fire">Straż pożarna</option>
+                    <option value="ems">Pogotowie ratunkowe</option>
+                  </select>
+                  <textarea id="dispatch-description" maxlength="180" placeholder="Opisz sytuację (8–180 znaków)" rows="3"></textarea>
+                  <button class="primary" onclick="sendServiceCall()">Wyślij zgłoszenie</button>
+                </div>
+              </article>
+              <div class="section-heading dispatch-list-heading">
+                <div><h3>Aktywne zgłoszenia</h3><p class="muted">Zgłoszenia wygasają po 30 minutach.</p></div>
+              </div>
+              <div id="dispatch-list" class="cards-grid">
+                <article class="help-card"><p>Wczytywanie zgłoszeń…</p></article>
+              </div>
+            </div>
+            <div id="page-law" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">POLICJA • CENTRUM DOWODZENIA</div>
+                  <h2>Lista poszukiwanych</h2>
+                  <p class="muted">Dostęp dla policjantów na służbie. Zatrzymanie: /kajdanki nick, następnie /aresztuj nick. Mandat: /mandat nick kwota powód.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshWanted')">Odśwież listę</button>
+              </div>
+              <div id="law-list" class="cards-grid"><article class="help-card"><p>Wejdź na służbę i odśwież listę.</p></article></div>
+            </div>
+            <div id="page-achievements" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">TWOJE CELE I POSTĘPY</div>
+                  <h2>Osiągnięcia</h2>
+                  <p class="muted">Realizuj cele podczas gry. Każde ukończone osiągnięcie daje jednorazową nagrodę na konto.</p>
+                </div>
+              </div>
+              <div id="achievement-list" class="cards-grid">
+                <article class="help-card"><p>Wczytywanie postępów…</p></article>
+              </div>
+            </div>
+            <div id="page-activities" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">ŻYCIE POZA CODZIENNĄ PRACĄ</div>
+                  <h2>Aktywności</h2>
+                  <p class="muted">Zbieraj materiały w pracy, twórz własny sprzęt i rozwijaj umiejętność wędkowania.</p>
+                </div>
+              </div>
+              <div class="cards-grid">
+                <article class="store-card">
+                  <div class="store-symbol green">★</div>
+                  <h3>Nagroda dzienna</h3>
+                  <p>Odbierz raz dziennie. Kolejne dni z rzędu zwiększają wypłatę, maksymalnie do siedmiodniowej serii.</p>
+                  <div class="job-meta"><span id="daily-streak">Seria: 0 dni</span><span id="daily-status">Sprawdzanie…</span></div>
+                  <button id="daily-claim" class="primary" onclick="send('claimDailyReward')">Odbierz nagrodę</button>
+                </article>
+                <article class="store-card">
+                  <div class="store-symbol blue">♧</div>
+                  <h3>Wędkarstwo</h3>
+                  <p>Wytwórz wędkę, odwiedź oznaczone łowisko i poczekaj na połów. Umiejętność zwiększa szansę na rzadką rybę.</p>
+                  <div class="job-meta"><span id="fishing-skill">Umiejętność: 0</span><span id="fish-count">Ryby: 0</span></div>
+                  <div class="shop-control">
+                    <button class="primary" onclick="send('startFishing')">Zarzuć wędkę</button>
+                    <button class="secondary" onclick="send('sellFish')">Sprzedaj cały połów</button>
+                  </div>
+                </article>
+                <article class="store-card">
+                  <div class="store-symbol orange">⚒</div>
+                  <h3>Rzemiosło</h3>
+                  <p>Materiały zdobywasz na trasach drwala i górnika. Receptury zużywają składniki z ekwipunku i wymagają wizyty przy oznaczonym warsztacie.</p>
+                  <div class="job-meta"><span>Drewno: <strong id="craft-wood">0</strong></span><span>Ruda: <strong id="craft-ore">0</strong></span></div>
+                  <div class="shop-control">
+                    <button class="secondary" onclick="send('craftItem','fishing_rod')">Wytwórz wędkę · 3 drewna, 1 ruda</button>
+                    <button class="secondary" onclick="send('craftItem','repairkit')">Wytwórz zestaw · 2 drewna, 2 rudy</button>
+                  </div>
+                </article>
+              </div>
+              <p class="muted footnote">Łowisko i warsztat rzemieślniczy są oznaczone na mapie. Wędkę możesz zachować na kolejne połowy.</p>
+            </div>
+            <div id="page-help" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">CENTRUM POMOCY</div>
+                  <h2>Pomoc</h2>
+                  <p class="muted">Najważniejsze skróty i komendy serwera.</p>
+                </div>
+              </div>
+              <div class="help-grid">
+                <article class="help-card">
+                  <h3>Sterowanie panelami</h3>
+                  <p><kbd>F1</kbd> Panel gracza</p>
+                  <p><kbd>F5</kbd> Dashboard</p>
+                  <p><kbd>P</kbd> Panel administratora (rangi administracyjne)</p>
+                  <p><kbd>ESC</kbd> Zamknięcie interfejsu</p>
+                </article>
+                <article class="help-card">
+                  <h3>Podstawowe komendy</h3>
+                  <p><code>/konto</code> panel logowania lub postaci</p>
+                  <p><code>/use medkit</code> użyj apteczki</p>
+                  <p><code>/use repairkit</code> napraw własny pojazd</p>
+                  <p>
+                    <code>/sklep</code>, <code>/ubrania</code>,
+                    <code>/warsztat</code>
+                  </p>
+                  <p><code>/duty</code>, <code>/fcall wiadomość</code>, <code>/kajdanki nick</code></p>
+                  <p><code>F5 → Zgłoszenia 911</code> wyślij wezwanie do policji, straży lub pogotowia.</p>
+                  <p><code>/orginvite nick</code>, <code>/orgaccept</code>, <code>/orgleave</code></p>
+                </article>
+                <article class="help-card">
+                  <h3>Jak zacząć?</h3>
+                  <p>
+                    Odwiedź punkt pracy na mapie. Konto bankowe obsłużysz przy
+                    bankomacie, a zakup domu rozpoczniesz przy jego wejściu.
+                  </p>
+                  <p>Przed zakupem pojazdu potrzebujesz kategorii B.</p>
+                </article>
+                <article class="help-card">
+                  <h3>Pomoc administracji</h3>
+                  <p>
+                    Użyj czatu serwera, aby skontaktować się z administracją.
+                  </p>
+                </article>
+              </div>
+            </div>
+            <div id="page-vehicleMarket" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">RYNEK POJAZDÓW</div>
+                  <h2>Giełda samochodowa</h2>
+                  <p class="muted">Wystawiaj zaparkowane prywatne pojazdy i kupuj auta innych graczy.</p>
+                </div>
+              </div>
+              <article class="purchase-panel">
+                <div class="purchase-action">
+                  <select id="market-vehicle" aria-label="Pojazd do wystawienia"></select>
+                  <input id="market-price" type="number" min="100" step="0.01" value="1000.00" aria-label="Cena w złotych" />
+                  <button class="primary" onclick="listVehicleOnMarket()">Wystaw pojazd</button>
+                </div>
+              </article>
+              <div id="market-list" class="cards-grid"></div>
+              <p class="muted footnote">Wystawianie i kupowanie działa przy markerze giełdy na mapie. Pojazd wystawiony blokuje wyciągnięcie z garażu.</p>
+            </div>
+            <div id="page-fuel" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">STACJA BENZYNOWA</div>
+                  <h2>Tankowanie</h2>
+                  <p class="muted">Paliwo zużywa się podczas jazdy. Zatrzymaj się przy stacji swoim prywatnym pojazdem.</p>
+                </div>
+              </div>
+              <article class="stat-card fuel-card">
+                <div><small>Stan zbiornika</small><strong id="fuel-status">—</strong></div>
+              </article>
+              <div class="purchase-panel">
+                <div class="purchase-action">
+                  <input id="fuel-amount" type="number" min="0.1" step="0.1" value="10" aria-label="Litry paliwa" />
+                  <button class="primary" onclick="refuelVehicle()">Zatankuj</button>
+                </div>
+                <small id="fuel-price">Cena według konfiguracji • płatność gotówką</small>
+              </div>
+            </div>
+            <div id="page-bank" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">BANK I BANKOMATY</div>
+                  <h2>Twoje konto bankowe</h2>
+                  <p class="muted">Wpłaty i wypłaty są dostępne przy oznaczonych punktach.</p>
+                </div>
+              </div>
+              <article class="stat-card">
+                <div><small>Saldo bankowe</small><strong id="bank-balance">0,00 zł</strong></div>
+              </article>
+              <div class="purchase-panel">
+                <input id="bank-amount" type="number" min="0.01" step="0.01" value="100.00" aria-label="Kwota w złotych" />
+                <div class="purchase-action">
+                  <button class="primary" onclick="bankTransfer('bankDeposit')">Wpłać gotówkę</button>
+                  <button class="secondary" onclick="bankTransfer('bankWithdraw')">Wypłać</button>
+                </div>
+              </div>
+              <article class="help-card">
+                <h3>Przelew do gracza</h3>
+                <div class="shop-control">
+                  <input id="transfer-recipient" maxlength="24" placeholder="Login odbiorcy" />
+                  <input id="transfer-amount" type="number" min="0.01" step="0.01" value="100.00" aria-label="Kwota przelewu w złotych" />
+                  <button class="primary" onclick="sendBankTransfer()">Wyślij przelew</button>
+                </div>
+              </article>
+              <p class="muted footnote">Podejdź do banku lub bankomatu na mapie, aby wykonać transakcję.</p>
+            </div>
+            <div id="page-properties" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">WŁASNOŚĆ PRYWATNA</div>
+                  <h2>Nieruchomości</h2>
+                  <p class="muted">Zakup jest możliwy po podejściu do wejścia danej nieruchomości.</p>
+                </div>
+              </div>
+              <div id="properties-list" class="cards-grid"></div>
+            </div>
+            <div id="page-organization" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">EKIPA GRACZY</div>
+                  <h2>Organizacja</h2>
+                  <p class="muted">Załóż organizację lub dołącz do niej po zaproszeniu lidera.</p>
+                </div>
+              </div>
+              <div id="organization-panel" class="help-grid"></div>
+            </div>
+            <div id="page-admin" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">NARZĘDZIA SERWERA</div>
+                  <h2>Administracja</h2>
+                  <p class="muted">
+                    Komendy administracyjne działają po stronie serwera i są
+                    zapisywane w dzienniku.
+                  </p>
+                </div>
+              </div>
+              <div id="admin-rank" class="admin-rank"></div>
+              <article class="help-card admin-tools">
+                <h3>Szybkie zarządzanie graczem</h3>
+                <div class="admin-form">
+                  <input id="admin-target" placeholder="Login gracza" />
+                  <input
+                    id="admin-value"
+                    placeholder="Kwota / poziom / czas bana"
+                  />
+                  <select id="admin-faction">
+                    <option value="police">Policja</option>
+                    <option value="fire">Straż pożarna</option>
+                    <option value="ems">Pogotowie</option>
+                    <option value="none">Bez frakcji</option>
+                  </select>
+                  <select id="admin-rank-select">
+                    <option value="moderator">Moderator</option>
+                    <option value="admin">Administrator</option>
+                    <option value="owner">Właściciel</option>
+                  </select>
+                  <input
+                    id="admin-reason"
+                    placeholder="Powód lub dodatkowe informacje"
+                  />
+                </div>
+                <div class="admin-buttons">
+                  <button class="primary" onclick="adminAction('setmoney')">
+                    Ustaw saldo
+                  </button>
+                  <button class="secondary" onclick="adminAction('setlevel')">
+                    Ustaw poziom
+                  </button>
+                  <button class="secondary" onclick="adminAction('setfaction')">
+                    Ustaw frakcję
+                  </button>
+                  <button class="danger" onclick="adminAction('kick')">
+                    Wyrzuć
+                  </button>
+                  <button class="danger" onclick="adminAction('ban')">
+                    Zbanuj
+                  </button>
+                  <button class="secondary" onclick="adminAction('adminadd')">
+                    Nadaj rangę
+                  </button>
+                  <button class="secondary" onclick="adminAction('admindel')">
+                    Odbierz rangę
+                  </button>
+                </div>
+              </article>
+              <div class="help-grid">
+                <article class="help-card">
+                  <h3>Gracze</h3>
+                  <p><code>/kickrpg nick powód</code></p>
+                  <p><code>/banrpg nick minuty powód</code></p>
+                  <p><code>/goto nick</code> • <code>/gethere nick</code></p>
+                </article>
+                <article class="help-card">
+                  <h3>Zarządzanie postacią</h3>
+                  <p><code>/setmoney nick 1250.50</code></p>
+                  <p><code>/setlevel nick poziom</code></p>
+                  <p><code>/setfaction nick police|fire|ems|none</code></p>
+                </article>
+                <article class="help-card">
+                  <h3>Administracja</h3>
+                  <p><code>/adminadd nick moderator|admin|owner</code></p>
+                  <p><code>/admindel nick</code></p>
+                  <p><code>/admins</code> • <code>/a wiadomość</code></p>
+                  <p>
+                    <code>/factionapps</code>, <code>/acceptfaction ID</code>,
+                    <code>/rejectfaction ID</code>
+                  </p>
+                </article>
+              </div>
+            </div>
+            <div id="page-licenses" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">OŚRODEK SZKOLENIA KIEROWCÓW</div>
+                  <h2>Prawo jazdy</h2>
+                  <p class="muted">
+                    Egzamin obejmuje trasę praktyczną po mieście. Zniszczenie
+                    auta lub nadmierna prędkość kończy egzamin.
+                  </p>
+                </div>
+              </div>
+              <article class="license-card">
+                <div class="license-icon">B</div>
+                <div class="license-info">
+                  <strong>Kategoria B</strong>
+                  <p class="muted">
+                    Samochody osobowe • opłata egzaminacyjna 500,00 zł
+                  </p>
+                  <span id="license-status" class="pill">Nieposiadane</span>
+                </div>
+                <button
+                  id="license-button"
+                  class="primary"
+                  onclick="send('license')"
+                >
+                  Rozpocznij egzamin
+                </button>
+              </article>
+              <p class="muted footnote">
+                Podejdź do ośrodka egzaminacyjnego w Los Santos, aby rozpocząć.
+              </p>
+            </div>
+            <div id="toast-area" class="toast-area"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

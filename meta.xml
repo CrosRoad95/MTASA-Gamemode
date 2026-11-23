@@ -1,0 +1,24 @@
+<meta>
+    <info author="Codex" name="San Andreas RPG" type="gamemode" version="1.0.0" description="Kompletny tryb RPG z kontami, pracami, frakcjami i HTML UI." />
+    <min_mta_version client="1.6.0-9.22771" server="1.6.0-9.22771" />
+    <script src="config.lua" type="shared" />
+    <script src="api.lua" type="server" />
+    <script src="law.lua" type="server" />
+    <script src="progression.lua" type="server" />
+    <script src="social.lua" type="server" />
+    <script src="activities.lua" type="server" />
+    <script src="accounts.lua" type="server" />
+    <script src="vehicles.lua" type="server" />
+    <script src="jobs.lua" type="server" />
+    <script src="licenses.lua" type="server" />
+    <script src="shops.lua" type="server" />
+    <script src="phone.lua" type="server" />
+    <script src="factions.lua" type="server" />
+    <script src="dispatch.lua" type="server" />
+    <script src="administration.lua" type="server" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+    <file src="ui/index.html" />
+    <file src="ui/style.css" />
+    <file src="ui/app.js" />
+</meta>

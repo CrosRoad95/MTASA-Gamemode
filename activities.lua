@@ -6,18 +6,23 @@ local function nearFishingSpot(player)
 		return false
 	end
 	for _, spot in ipairs(RPG_CONFIG.activities.fishing.spots) do
-		if distanceFromPoint(player, spot.position) <= 8 then
+		if distanceFromPoint(player, spot.position) <= RPG_CONFIG.activities.fishing.nearbyDistance then
 			return true
 		end
 	end
 	return false
 end
 
-local function nearCraftingStation(player)
+local function nearCraftingStation(player, recipe)
+	if recipe and recipe.station == "kitchen" then
+		local kitchen = RPG_CONFIG.activities.crafting.kitchenStation
+		return kitchen and getElementInterior(player) == 0 and getElementDimension(player) == 0
+			and distanceFromPoint(player, kitchen.position) <= RPG_CONFIG.activities.crafting.nearbyDistance or false
+	end
 	local station = RPG_CONFIG.activities.crafting.station
 	return getElementInterior(player) == 0
 		and getElementDimension(player) == 0
-		and distanceFromPoint(player, station.position) <= 8
+		and distanceFromPoint(player, station.position) <= RPG_CONFIG.activities.crafting.nearbyDistance
 end
 
 function sendActivitiesData(player)
@@ -69,8 +74,11 @@ local function claimDailyReward(player, account)
 		)
 		local streak = tonumber(rows and rows[1] and rows[1].daily_streak) or 1
 		local multiplier = math.min(streak, RPG_CONFIG.activities.dailyReward.streakCap)
-		local reward = RPG_CONFIG.activities.dailyReward.baseReward * multiplier
+		local reward = math.floor(RPG_CONFIG.activities.dailyReward.baseReward * multiplier
+			* getPlayerSkillRewardMultiplier(player, "daily_reward"))
 		giveMoneyToPlayer(player, reward, "codzienna nagroda")
+		grantPlayerSkillExperience(player, "daily_reward", 15)
+		trackAchievementProgress(player, "daily_reward", 1)
 		notifyPlayer(
 			player,
 			("Odebrano %d,%02d zł. Seria logowań: %d dni."):format(
@@ -101,13 +109,25 @@ local function finishFishing(player)
 			"SELECT fishing_skill FROM account_activities WHERE account_id=?",
 			account.id
 		)
-		skill = tonumber(rows and rows[1] and rows[1].fishing_skill) or 0
-		local rareChance = math.min(25, 8 + math.floor(skill / 6))
-		local item = math.random(100) <= rareChance and "rare_fish" or "fish"
+		local legacySkill = tonumber(rows and rows[1] and rows[1].fishing_skill) or 0
+		local skillProgress = account.skillProgress and account.skillProgress.fishing
+		skill = math.max(legacySkill, math.floor((skillProgress and skillProgress.experience or 0) / 10))
+		local fishing = RPG_CONFIG.activities.fishing
+		local rareChance = math.min(
+			fishing.rareChanceMaximumPercent,
+			fishing.rareBaseChancePercent + math.floor(skill / fishing.rareChancePerSkill)
+		)
+		local item = math.random(fishing.randomRange) <= rareChance and "rare_fish" or "fish"
 		giveItemToPlayer(player, item, 1)
+		grantPlayerSkillExperience(player, "fishing", 10)
+		if recordWorkJobProgress then recordWorkJobProgress(player, "angler", 1) end
 		trackAchievementProgress(player, "fish", 1)
+		if item == "rare_fish" then
+			trackAchievementProgress(player, "rare_fish", 1)
+		end
 		awaitQuery(
-			"UPDATE account_activities SET fishing_skill=LEAST(fishing_skill+1, 100) WHERE account_id=?",
+			"UPDATE account_activities SET fishing_skill=LEAST(fishing_skill+1, ?) WHERE account_id=?",
+			fishing.maximumSkill,
 			account.id
 		)
 		notifyPlayer(
@@ -146,7 +166,11 @@ local function craftItem(player, account, itemName)
 	if not recipe or craftingSessions[player] then
 		return
 	end
-	if not nearCraftingStation(player) then
+	if not nearCraftingStation(player, recipe) then
+		if recipe.station == "kitchen" then
+			notifyPlayer(player, "Podejdz do kuchni gospodarstwa, aby przygotowac ten posilek.", "error")
+			return
+		end
 		notifyPlayer(player, "Wytwarzanie jest dostępne przy warsztacie rzemieślniczym.", "error")
 		return
 	end
@@ -211,12 +235,16 @@ local function craftItem(player, account, itemName)
 			return
 		end
 		awaitQuery("DELETE FROM inventory_items WHERE account_id=? AND amount=0", account.id)
+		local skillKey = tostring(recipe.skill or "crafting")
+		local craftingSkill = getPlayerSkillLevel(player, skillKey)
+		local bonusChance = math.min(50, math.max(0, craftingSkill - 1) * 2)
+		local outputAmount = recipe.amount + (bonusChance > 0 and math.random(100) <= bonusChance and 1 or 0)
 		local outputResult = awaitQuery(
 			[[INSERT INTO inventory_items (account_id, item_name, amount) VALUES (?, ?, ?)
 				ON DUPLICATE KEY UPDATE amount=amount+VALUES(amount)]],
 			account.id,
 			itemName,
-			recipe.amount
+			outputAmount
 		)
 		if outputResult == false then
 			for ingredient, amount in pairs(recipe.requires) do
@@ -238,8 +266,20 @@ local function craftItem(player, account, itemName)
 				account.inventory[ingredient] = nil
 			end
 		end
-		account.inventory[itemName] = (tonumber(account.inventory[itemName]) or 0) + recipe.amount
-		trackAchievementProgress(player, "craft", recipe.amount)
+		account.inventory[itemName] = (tonumber(account.inventory[itemName]) or 0) + outputAmount
+		trackAchievementProgress(player, "craft", outputAmount)
+		if type(trackDailyContractProgress) == "function" then trackDailyContractProgress(player, "craft", outputAmount) end
+		grantPlayerSkillExperience(player, skillKey, recipe.amount * 10)
+		if skillKey == "food_cooking" then
+			trackCityProjectProgress(player, "city_food", outputAmount)
+			if recordWorkJobProgress then recordWorkJobProgress(player, "farm_chef", 1) end
+			for ingredient, quantity in pairs(recipe.requires or {}) do
+				if type(recordFarmMarketDemand) == "function" and tostring(ingredient):match("^farm_") then
+					recordFarmMarketDemand(ingredient, quantity)
+				end
+			end
+		end
+		if recordWorkJobProgress then recordWorkJobProgress(player, "craftsman", 1) end
 		craftingSessions[player] = nil
 		if isElement(player) then
 			triggerClientEvent(player, "rpg:inventoryUpdated", resourceRoot, account.inventory)
@@ -256,31 +296,31 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, val
 	end
 
 	if action == "refreshActivities" then
-		if checkRateLimit(player, "refreshActivities", 1000) then
+		if checkRateLimit(player, "refreshActivities", RPG_CONFIG.gameplay.cooldownsMs.activity) then
 			sendActivitiesData(player)
 		end
 		return
 	end
 	if action == "claimDailyReward" then
-		if checkRateLimit(player, "dailyReward", 1000) then
+		if checkRateLimit(player, "dailyReward", RPG_CONFIG.gameplay.cooldownsMs.activity) then
 			claimDailyReward(player, account)
 		end
 		return
 	end
 	if action == "startFishing" then
-		if checkRateLimit(player, "fishing", 1000) then
+		if checkRateLimit(player, "fishing", RPG_CONFIG.gameplay.cooldownsMs.activity) then
 			startFishing(player, account)
 		end
 		return
 	end
 	if action == "craftItem" then
-		if checkRateLimit(player, "crafting", 1000) then
+		if checkRateLimit(player, "crafting", RPG_CONFIG.gameplay.cooldownsMs.activity) then
 			craftItem(player, account, value)
 		end
 		return
 	end
 	if action == "sellFish" then
-		if not checkRateLimit(player, "sellFish", 1000) then
+		if not checkRateLimit(player, "sellFish", RPG_CONFIG.gameplay.cooldownsMs.activity) then
 			return
 		end
 		if not nearFishingSpot(player) then
@@ -310,18 +350,38 @@ addEventHandler("onResourceStart", resourceRoot, function()
 	math.randomseed(getTickCount())
 	local station = RPG_CONFIG.activities.crafting.station
 	local stationPosition = station.position
+	local stationStyle = RPG_CONFIG.presentation.markers.craftingStation
+	local kitchen = RPG_CONFIG.activities.crafting.kitchenStation
+	if kitchen then
+		local position = kitchen.position
+		local kitchenMarker = createMarker(position[1], position[2], position[3] - 1, "cylinder", stationStyle.radius,
+			stationStyle.color[1], stationStyle.color[2], stationStyle.color[3], stationStyle.alpha)
+		if kitchenMarker then
+			setElementInterior(kitchenMarker, 0)
+			setElementDimension(kitchenMarker, 0)
+			createBlip(position[1], position[2], position[3], stationStyle.blipIcon, stationStyle.blipSize,
+				stationStyle.color[1], stationStyle.color[2], stationStyle.color[3], 255, 0, stationStyle.blipDistance)
+			addEventHandler("onMarkerHit", kitchenMarker, function(player, matchingDimension)
+				if matchingDimension and isElement(player) and getElementType(player) == "player" and isPlayerLoggedIn(player) then
+					notifyPlayer(player, "Kuchnia gospodarstwa: posilki z produktow farmy przygotujesz w panelu Aktywnosci F5.")
+				end
+			end)
+		end
+	end
 	local stationMarker = createMarker(
 		stationPosition[1],
 		stationPosition[2],
 		stationPosition[3] - 1,
 		"cylinder",
-		1.5,
-		235,
-		150,
-		65,
-		150
+		stationStyle.radius,
+		stationStyle.color[1], stationStyle.color[2], stationStyle.color[3],
+		stationStyle.alpha
 	)
-	createBlip(stationPosition[1], stationPosition[2], stationPosition[3], 27, 2, 235, 150, 65, 255, 0, 250)
+	createBlip(
+		stationPosition[1], stationPosition[2], stationPosition[3],
+		stationStyle.blipIcon, stationStyle.blipSize,
+		stationStyle.color[1], stationStyle.color[2], stationStyle.color[3], 255, 0, stationStyle.blipDistance
+	)
 	addEventHandler("onMarkerHit", stationMarker, function(player, matchingDimension)
 		if matchingDimension and isElement(player) and getElementType(player) == "player" and isPlayerLoggedIn(player) then
 			notifyPlayer(player, "Warsztat rzemieślniczy: wytwarzanie jest dostępne w panelu F5 → Aktywności.")
@@ -329,8 +389,17 @@ addEventHandler("onResourceStart", resourceRoot, function()
 	end)
 	for _, spot in ipairs(RPG_CONFIG.activities.fishing.spots) do
 		local position = spot.position
-		local marker = createMarker(position[1], position[2], position[3] - 1, "cylinder", 2, 65, 170, 235, 145)
-		createBlip(position[1], position[2], position[3], 9, 2, 65, 170, 235, 255, 0, 250)
+		local fishingStyle = RPG_CONFIG.presentation.markers.fishingSpot
+		local marker = createMarker(
+			position[1], position[2], position[3] - 1,
+			"cylinder", fishingStyle.radius,
+			fishingStyle.color[1], fishingStyle.color[2], fishingStyle.color[3], fishingStyle.alpha
+		)
+		createBlip(
+			position[1], position[2], position[3],
+			fishingStyle.blipIcon, fishingStyle.blipSize,
+			fishingStyle.color[1], fishingStyle.color[2], fishingStyle.color[3], 255, 0, fishingStyle.blipDistance
+		)
 		addEventHandler("onMarkerHit", marker, function(player, matchingDimension)
 			if matchingDimension and isElement(player) and getElementType(player) == "player" and isPlayerLoggedIn(player) then
 				notifyPlayer(player, spot.label .. ": łowienie i sprzedaż ryb są dostępne z panelu F5 → Aktywności.")

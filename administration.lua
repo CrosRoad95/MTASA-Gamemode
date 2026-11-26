@@ -1,8 +1,7 @@
-local rankNames = {
-	[1] = "Moderator",
-	[2] = "Administrator",
-	[3] = "Właściciel",
-}
+local rankNames = {}
+for rank, name in pairs(RPG_CONFIG.administration.rankNames) do
+	rankNames[tonumber(rank)] = name
+end
 
 local function adminLevel(player)
 	if not isElement(player) then
@@ -43,7 +42,7 @@ local function requireAdmin(player, minimumRank)
 	return false
 end
 
-addCommandHandler("adminhelp", function(player)
+addCommandHandler(RPG_CONFIG.administration.commands.help, function(player)
 	if not requireAdmin(player, 1) then
 		return
 	end
@@ -62,15 +61,14 @@ addCommandHandler("adminhelp", function(player)
 	end
 end)
 
-addCommandHandler("adminadd", function(player, _, name, requestedRank)
+addCommandHandler(RPG_CONFIG.administration.commands.addAdmin, function(player, _, name, requestedRank)
 	if not requireAdmin(player, 3) then
 		return
 	end
 
 	local target = name and getPlayerFromName(name)
 	local account = target and getAccountForPlayer(target)
-	local ranks = { moderator = 1, admin = 2, owner = 3 }
-	local rank = ranks[tostring(requestedRank or ""):lower()]
+	local rank = RPG_CONFIG.administration.rankAliases[tostring(requestedRank or ""):lower()]
 	if not account or not rank then
 		outputChatBox(
 			"Użycie: /adminadd nick moderator|admin|owner. Cel musi być zalogowany.",
@@ -96,7 +94,7 @@ addCommandHandler("adminadd", function(player, _, name, requestedRank)
 	end)
 end)
 
-addCommandHandler("admindel", function(player, _, name)
+addCommandHandler(RPG_CONFIG.administration.commands.removeAdmin, function(player, _, name)
 	if not requireAdmin(player, 3) then
 		return
 	end
@@ -116,7 +114,7 @@ addCommandHandler("admindel", function(player, _, name)
 	end)
 end)
 
-addCommandHandler("admins", function(player)
+addCommandHandler(RPG_CONFIG.administration.commands.admins, function(player)
 	local online = {}
 	for _, target in ipairs(getElementsByType("player")) do
 		local account = getAccountForPlayer(target)
@@ -136,12 +134,12 @@ addCommandHandler("admins", function(player)
 	)
 end)
 
-addCommandHandler("a", function(player, _, ...)
+addCommandHandler(RPG_CONFIG.administration.commands.chat, function(player, _, ...)
 	if not requireAdmin(player, 1) then
 		return
 	end
 
-	local message = table.concat({ ... }, " ")
+	local message = table.concat({ ... }, " "):sub(1, RPG_CONFIG.administration.maxChatLength)
 	if message == "" then
 		return
 	end
@@ -159,7 +157,7 @@ addCommandHandler("a", function(player, _, ...)
 	auditAdminAction(player, "admin_chat", nil, message)
 end)
 
-addCommandHandler("kickrpg", function(player, _, name, ...)
+addCommandHandler(RPG_CONFIG.administration.commands.kick, function(player, _, name, ...)
 	if not requireAdmin(player, 1) then
 		return
 	end
@@ -173,11 +171,12 @@ addCommandHandler("kickrpg", function(player, _, name, ...)
 	if reason == "" then
 		reason = "Decyzja administracji"
 	end
+	reason = reason:sub(1, RPG_CONFIG.administration.maxReasonLength)
 	auditAdminAction(player, "kick", target, reason)
 	kickPlayer(target, player, reason)
 end)
 
-addCommandHandler("banrpg", function(player, _, name, minutes, ...)
+addCommandHandler(RPG_CONFIG.administration.commands.ban, function(player, _, name, minutes, ...)
 	if not requireAdmin(player, 2) then
 		return
 	end
@@ -198,11 +197,12 @@ addCommandHandler("banrpg", function(player, _, name, minutes, ...)
 	if reason == "" then
 		reason = "Decyzja administracji"
 	end
+	reason = reason:sub(1, RPG_CONFIG.administration.maxReasonLength)
 	auditAdminAction(player, "ban", target, reason .. " (" .. duration .. " s)")
 	banPlayer(target, false, false, false, player, reason, duration)
 end)
 
-addCommandHandler("setmoney", function(player, _, name, amount)
+addCommandHandler(RPG_CONFIG.administration.commands.setMoney, function(player, _, name, amount)
 	if not requireAdmin(player, 2) then
 		return
 	end
@@ -210,7 +210,7 @@ addCommandHandler("setmoney", function(player, _, name, amount)
 	local target = name and getPlayerFromName(name)
 	local account = target and getAccountForPlayer(target)
 	local value = tonumber(amount)
-	if not account or not value or value < 0 or value > 9999999999 then
+	if not account or not value or value < 0 or value > RPG_CONFIG.administration.moneyMaximum then
 		outputChatBox("Użycie: /setmoney nick kwota (np. 1250.50)", player, 255, 180, 80)
 		return
 	end
@@ -231,7 +231,7 @@ addCommandHandler("setmoney", function(player, _, name, amount)
 	auditAdminAction(player, "setmoney", target, moneyToDatabase(account.moneyCents))
 end)
 
-addCommandHandler("setlevel", function(player, _, name, level)
+addCommandHandler(RPG_CONFIG.administration.commands.setLevel, function(player, _, name, level)
 	if not requireAdmin(player, 2) then
 		return
 	end
@@ -239,7 +239,7 @@ addCommandHandler("setlevel", function(player, _, name, level)
 	local target = name and getPlayerFromName(name)
 	local account = target and getAccountForPlayer(target)
 	local value = math.floor(tonumber(level) or 0)
-	if not account or value < 1 or value > 1000 then
+	if not account or value < RPG_CONFIG.administration.levelMinimum or value > RPG_CONFIG.administration.levelMaximum then
 		outputChatBox("Użycie: /setlevel nick poziom", player, 255, 180, 80)
 		return
 	end
@@ -251,7 +251,7 @@ addCommandHandler("setlevel", function(player, _, name, level)
 	auditAdminAction(player, "setlevel", target, value)
 end)
 
-addCommandHandler("setfaction", function(player, _, name, faction)
+addCommandHandler(RPG_CONFIG.administration.commands.setFaction, function(player, _, name, faction)
 	if not requireAdmin(player, 2) then
 		return
 	end
@@ -272,14 +272,14 @@ addCommandHandler("setfaction", function(player, _, name, faction)
 	auditAdminAction(player, "setfaction", target, faction)
 end)
 
-addCommandHandler("factionapps", function(player)
+addCommandHandler(RPG_CONFIG.administration.commands.applications, function(player)
 	if not requireAdmin(player, 2) then
 		return
 	end
 
 	async(function()
 		local rows = awaitQuery(
-			"SELECT fa.id, a.username, fa.faction FROM faction_applications fa JOIN accounts a ON a.id=fa.account_id WHERE fa.status='pending' ORDER BY fa.created_at LIMIT 12"
+			"SELECT fa.id, a.username, fa.faction FROM faction_applications fa JOIN accounts a ON a.id=fa.account_id WHERE fa.status='pending' ORDER BY fa.created_at LIMIT " .. math.floor(RPG_CONFIG.administration.maxApplicationRows)
 		)
 		if not rows or #rows == 0 then
 			outputChatBox("Brak oczekujących podań.", player)
@@ -303,7 +303,7 @@ addCommandHandler("factionapps", function(player)
 	end)
 end)
 
-addCommandHandler("acceptfaction", function(player, _, applicationId)
+addCommandHandler(RPG_CONFIG.administration.commands.acceptApplication, function(player, _, applicationId)
 	if not requireAdmin(player, 2) then
 		return
 	end
@@ -334,9 +334,8 @@ addCommandHandler("acceptfaction", function(player, _, applicationId)
 			application.faction,
 			application.account_id
 		)
-		for _, target in ipairs(getElementsByType("player")) do
-			local account = getAccountForPlayer(target)
-			if account and account.id == tonumber(application.account_id) then
+		local target, account = getOnlinePlayerByAccountId(application.account_id)
+		if target and account then
 				account.faction = application.faction
 				savePlayerAccount(target)
 				sendPlayerProfile(target)
@@ -347,13 +346,12 @@ addCommandHandler("acceptfaction", function(player, _, applicationId)
 						.. ".",
 					"success"
 				)
-			end
 		end
 		auditAdminAction(player, "acceptfaction", application.account_id, application.faction)
 	end)
 end)
 
-addCommandHandler("rejectfaction", function(player, _, applicationId)
+addCommandHandler(RPG_CONFIG.administration.commands.rejectApplication, function(player, _, applicationId)
 	if not requireAdmin(player, 2) then
 		return
 	end
@@ -373,7 +371,7 @@ addCommandHandler("rejectfaction", function(player, _, applicationId)
 	end)
 end)
 
-addCommandHandler("goto", function(player, _, name)
+addCommandHandler(RPG_CONFIG.administration.commands["goto"], function(player, _, name)
 	if not requireAdmin(player, 1) then
 		return
 	end
@@ -388,7 +386,7 @@ addCommandHandler("goto", function(player, _, name)
 	auditAdminAction(player, "goto", target)
 end)
 
-addCommandHandler("gethere", function(player, _, name)
+addCommandHandler(RPG_CONFIG.administration.commands.bring, function(player, _, name)
 	if not requireAdmin(player, 1) then
 		return
 	end
@@ -403,7 +401,164 @@ addCommandHandler("gethere", function(player, _, name)
 	auditAdminAction(player, "gethere", target)
 end)
 
+local function sendAdminFactionData(player)
+	if not requireAdmin(player, 2) then
+		return
+	end
+	if not checkRateLimit(player, "adminFactionPanel", RPG_CONFIG.administration.factionPanelCooldownMs) then
+		return
+	end
+
+	async(function()
+		local rowLimit = math.max(1, math.floor(RPG_CONFIG.administration.maxFactionPanelRows))
+		local applications = awaitQuery(
+			"SELECT fa.id, fa.faction, a.username, fa.created_at FROM faction_applications fa JOIN accounts a ON a.id=fa.account_id WHERE fa.status='pending' ORDER BY fa.created_at ASC LIMIT " .. rowLimit
+		)
+		local members = awaitQuery(
+			"SELECT id, username, faction FROM accounts WHERE faction IS NOT NULL ORDER BY faction, username LIMIT " .. rowLimit
+		)
+		if not isElement(player) then
+			return
+		end
+
+		local result = { applications = {}, members = {}, factions = {} }
+		for key, definition in pairs(RPG_CONFIG.factions) do
+			if type(definition) == "table" and definition.label then
+				result.factions[#result.factions + 1] = { key = key, label = definition.label }
+			end
+		end
+		table.sort(result.factions, function(first, second)
+			return first.label < second.label
+		end)
+		for _, row in ipairs(applications or {}) do
+			result.applications[#result.applications + 1] = {
+				id = tonumber(row.id),
+				username = row.username,
+				faction = row.faction,
+				factionLabel = RPG_CONFIG.factions[row.faction].label,
+				createdAt = row.created_at,
+			}
+		end
+		for _, row in ipairs(members or {}) do
+			local faction = RPG_CONFIG.factions[row.faction]
+			result.members[#result.members + 1] = {
+				id = tonumber(row.id),
+				username = row.username,
+				faction = row.faction,
+				factionLabel = faction and faction.label or row.faction,
+			}
+		end
+		triggerClientEvent(player, "rpg:adminFactionData", resourceRoot, result)
+	end)
+end
+
+local function reviewFactionApplication(player, payload)
+	if not requireAdmin(player, 2) then
+		return
+	end
+	if not checkRateLimit(player, "reviewFactionApplication", RPG_CONFIG.administration.factionPanelCooldownMs) then
+		return
+	end
+	local decision, rawId = tostring(payload or ""):match("^([%a]+)|(%d+)$")
+	local id = tonumber(rawId)
+	if not id or (decision ~= "approve" and decision ~= "reject") then
+		return
+	end
+
+	async(function()
+		local rows = awaitQuery(
+			"SELECT fa.account_id, fa.faction, a.username FROM faction_applications fa JOIN accounts a ON a.id=fa.account_id WHERE fa.id=? AND fa.status='pending' LIMIT 1",
+			id
+		)
+		local application = rows and rows[1]
+		if not application then
+			notifyPlayer(player, "To podanie zostało już rozpatrzone.", "error")
+			return
+		end
+
+		local reviewer = getPlayerName(player)
+		if decision == "approve" then
+			local _, affected = awaitQuery(
+				"UPDATE accounts SET faction=? WHERE id=? AND faction IS NULL",
+				application.faction,
+				application.account_id
+			)
+			if (tonumber(affected) or 0) < 1 then
+				notifyPlayer(player, "Kandydat należy już do frakcji.", "error")
+				return
+			end
+			awaitQuery(
+				"UPDATE faction_applications SET status='approved', reviewed_by=? WHERE id=? AND status='pending'",
+				reviewer,
+				id
+			)
+			local target, account = getOnlinePlayerByAccountId(application.account_id)
+			if target and account then
+					account.faction = application.faction
+					sendPlayerProfile(target)
+					notifyPlayer(target, "Przyjęto Cię do frakcji " .. RPG_CONFIG.factions[application.faction].label .. ".", "success")
+			end
+			auditAdminAction(player, "faction_application_approved", application.username, application.faction)
+		else
+			awaitQuery(
+				"UPDATE faction_applications SET status='rejected', reviewed_by=? WHERE id=? AND status='pending'",
+				reviewer,
+				id
+			)
+			auditAdminAction(player, "faction_application_rejected", application.username, application.faction)
+		end
+		sendAdminFactionData(player)
+	end)
+end
+
+local function updateFactionMember(player, payload)
+	if not requireAdmin(player, 2) then
+		return
+	end
+	if not checkRateLimit(player, "updateFactionMember", RPG_CONFIG.administration.factionPanelCooldownMs) then
+		return
+	end
+	local rawId, faction = tostring(payload or ""):match("^(%d+)|([%w_]+)$")
+	local accountId = tonumber(rawId)
+	if not accountId or (faction ~= "none" and not RPG_CONFIG.factions[faction]) then
+		return
+	end
+
+	async(function()
+		if faction == "none" then
+			awaitQuery("UPDATE accounts SET faction=NULL WHERE id=?", accountId)
+		else
+			awaitQuery("UPDATE accounts SET faction=? WHERE id=?", faction, accountId)
+		end
+		local rows = awaitQuery("SELECT username FROM accounts WHERE id=? LIMIT 1", accountId)
+		local username = rows and rows[1] and rows[1].username
+		if not username then
+			notifyPlayer(player, "Nie znaleziono konta.", "error")
+			return
+		end
+		local target, account = getOnlinePlayerByAccountId(accountId)
+		if target and account then
+				account.faction = faction == "none" and false or faction
+				sendPlayerProfile(target)
+				notifyPlayer(target, faction == "none" and "Administracja odebrała Ci członkostwo we frakcji." or "Administracja zmieniła Twoją frakcję.", "info")
+		end
+		auditAdminAction(player, "faction_member_updated", username, faction)
+		notifyPlayer(player, "Zapisano zmianę członkostwa: " .. username .. ".", "success")
+		sendAdminFactionData(player)
+	end)
+end
+
 addEventHandler("rpg:internalAction", resourceRoot, function(player, action, payload)
+	if action == "adminFactionData" then
+		sendAdminFactionData(player)
+		return
+	elseif action == "adminFactionDecision" then
+		reviewFactionApplication(player, payload)
+		return
+	elseif action == "adminFactionMember" then
+		updateFactionMember(player, payload)
+		return
+	end
 	if action ~= "adminCommand" or type(payload) ~= "string" then
 		return
 	end
@@ -441,7 +596,7 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, pay
 		banPlayer(target, false, false, false, player, banReason, seconds)
 	elseif command == "setmoney" then
 		local amount = tonumber(value)
-		if not amount or amount < 0 or amount > 9999999999 then
+		if not amount or amount < 0 or amount > RPG_CONFIG.administration.moneyMaximum then
 			notifyPlayer(player, "Podaj prawidłową kwotę.", "error")
 			return
 		end
@@ -461,7 +616,7 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, pay
 		auditAdminAction(player, "setmoney", target, moneyToDatabase(account.moneyCents))
 	elseif command == "setlevel" then
 		local level = math.floor(tonumber(value) or 0)
-		if level < 1 or level > 1000 then
+		if level < RPG_CONFIG.administration.levelMinimum or level > RPG_CONFIG.administration.levelMaximum then
 			notifyPlayer(player, "Poziom musi być z zakresu 1–1000.", "error")
 			return
 		end
@@ -479,8 +634,7 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, pay
 		sendPlayerProfile(target)
 		auditAdminAction(player, "setfaction", target, value)
 	elseif command == "adminadd" then
-		local ranks = { moderator = 1, admin = 2, owner = 3 }
-		local rank = ranks[value]
+		local rank = RPG_CONFIG.administration.rankAliases[value]
 		if not rank then
 			return
 		end

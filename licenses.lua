@@ -28,8 +28,12 @@ local function createTrialMarker(player, trial, account)
 		return
 	end
 
-	local marker =
-		createMarker(point[1], point[2], point[3] - 1, "checkpoint", 4, 255, 215, 50, 180)
+	local markerStyle = RPG_CONFIG.presentation.markers.licenseCheckpoint
+	local marker = createMarker(
+		point[1], point[2], point[3] - 1,
+		"checkpoint", markerStyle.radius,
+		markerStyle.color[1], markerStyle.color[2], markerStyle.color[3], markerStyle.alpha
+	)
 	trial.markers[#trial.markers + 1] = marker
 	setElementDimension(marker, getElementDimension(player))
 	addEventHandler("onMarkerHit", marker, function(hit, matchingDimension)
@@ -41,8 +45,8 @@ local function createTrialMarker(player, trial, account)
 		end
 
 		local vx, vy, vz = getElementVelocity(trial.vehicle)
-		local speed = math.sqrt(vx * vx + vy * vy + vz * vz) * 180
-		if getElementHealth(trial.vehicle) < 650 or speed > 160 then
+		local speed = math.sqrt(vx * vx + vy * vy + vz * vz) * RPG_CONFIG.gameplay.vehicle.speedConversion
+		if getElementHealth(trial.vehicle) < config.minimumVehicleHealth or speed > config.maximumSpeed then
 			for _, trialMarker in ipairs(trial.markers) do
 				if isElement(trialMarker) then
 					destroyElement(trialMarker)
@@ -69,12 +73,15 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action)
 
 	local account = getAccountForPlayer(player)
 	local config = RPG_CONFIG.drivingLicense
+	if not checkRateLimit(player, "license", RPG_CONFIG.gameplay.cooldownsMs.license) then
+		return
+	end
 	local school = { config.school.x, config.school.y, config.school.z }
 	if account.licenses.B then
 		notifyPlayer(player, "Masz już prawo jazdy kategorii B.")
 		return
 	end
-	if distanceFromPoint(player, school) > 12 then
+	if distanceFromPoint(player, school) > config.interactionDistance then
 		notifyPlayer(player, "Podejdź do ośrodka egzaminacyjnego.", "error")
 		return
 	end
@@ -85,8 +92,14 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action)
 
 	account.moneyCents = account.moneyCents - config.fee * 100
 	setPlayerMoney(player, math.floor(account.moneyCents / 100))
-	local vehicle =
-		createVehicle(config.model, config.school.x + 4, config.school.y, config.school.z, 0, 0, 90)
+	local offset = config.schoolVehicleOffset
+	local vehicle = createVehicle(
+		config.model,
+		config.school.x + offset[1],
+		config.school.y + offset[2],
+		config.school.z + offset[3],
+		0, 0, config.schoolVehicleRotation
+	)
 	if not vehicle then
 		account.moneyCents = account.moneyCents + config.fee * 100
 		setPlayerMoney(player, math.floor(account.moneyCents / 100))
@@ -114,7 +127,9 @@ function accountForfeitTrial(player)
 	if not account then
 		return
 	end
-	local refund = math.floor(RPG_CONFIG.drivingLicense.fee * 50)
+	local refund = math.floor(
+		RPG_CONFIG.drivingLicense.fee * RPG_CONFIG.drivingLicense.refundPercentOnFailure
+	)
 	account.moneyCents = account.moneyCents + refund
 	setPlayerMoney(player, math.floor(account.moneyCents / 100))
 	savePlayerAccount(player)

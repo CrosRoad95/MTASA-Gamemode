@@ -1,18 +1,14 @@
 local pendingCalls = {}
+local lastDispatchRecipients = {}
 
 local function findOnlineAccount(accountId)
-	for _, player in ipairs(getElementsByType("player")) do
-		local account = getAccountForPlayer(player)
-		if account and tonumber(account.id) == tonumber(accountId) then
-			return player
-		end
-	end
-	return false
+	return getOnlinePlayerByAccountId(accountId)
 end
 
 local function dispatchRows()
-	return awaitQuery(
-		[[SELECT c.id, c.caller_account_id, c.responder_account_id, c.service,
+	local config = RPG_CONFIG.emergencyCalls
+	return awaitReadQuery(
+		([[SELECT c.id, c.caller_account_id, c.responder_account_id, c.service,
 			c.description, c.pos_x, c.pos_y, c.pos_z, c.interior_id, c.dimension_id,
 			c.status, c.created_at, caller.username AS caller_name,
 			responder.username AS responder_name
@@ -20,8 +16,8 @@ local function dispatchRows()
 			JOIN accounts caller ON caller.id=c.caller_account_id
 			LEFT JOIN accounts responder ON responder.id=c.responder_account_id
 			WHERE c.status IN ('open','accepted')
-			AND c.created_at >= CURRENT_TIMESTAMP - INTERVAL 30 MINUTE
-			ORDER BY c.created_at DESC LIMIT 50]]
+			AND c.created_at >= CURRENT_TIMESTAMP - INTERVAL %d MINUTE
+			ORDER BY c.created_at DESC LIMIT %d]]):format(config.listWindowMinutes, config.maximumListRows)
 	)
 end
 
@@ -67,7 +63,26 @@ end
 local function broadcastDispatchData()
 	async(function()
 		local rows = dispatchRows()
-		for _, player in ipairs(getElementsByType("player")) do
+		if rows == false then return end
+		local dutyPlayersByService, recipients = {}, {}
+		for player in pairs(lastDispatchRecipients) do
+			if isElement(player) and getAccountForPlayer(player) then recipients[player] = true end
+		end
+		for _, row in ipairs(rows or {}) do
+			local service = row.service
+			local caller = findOnlineAccount(row.caller_account_id)
+			local responder = findOnlineAccount(row.responder_account_id)
+			if caller then recipients[caller] = true end
+			if responder then recipients[responder] = true end
+			if not dutyPlayersByService[service] then
+				dutyPlayersByService[service] = getFactionDutyPlayers(service)
+			end
+			for _, player in ipairs(dutyPlayersByService[service]) do
+				recipients[player] = true
+			end
+		end
+		local currentRecipients = {}
+		for player in pairs(recipients) do
 			local account = getAccountForPlayer(player)
 			if account then
 				local calls = {}
@@ -103,8 +118,10 @@ local function broadcastDispatchData()
 					end
 				end
 				triggerClientEvent(player, "rpg:dispatchData", resourceRoot, calls)
+				currentRecipients[player] = true
 			end
 		end
+		lastDispatchRecipients = currentRecipients
 	end)
 end
 
@@ -121,16 +138,21 @@ local function createServiceCall(player, account, value)
 	if
 		not service
 		or not RPG_CONFIG.emergencyCalls.services[service]
-		or descriptionLength < 8
+		or descriptionLength < RPG_CONFIG.emergencyCalls.minDescriptionLength
 		or descriptionLength > maximum
 	then
-		notifyPlayer(player, "Wybierz służbę i opisz sytuację (8–180 znaków).", "error")
+		notifyPlayer(
+			player,
+			("Wybierz służbę i opisz sytuację (%d–%d znaków)."):
+				format(RPG_CONFIG.emergencyCalls.minDescriptionLength, maximum),
+			"error"
+		)
 		return
 	end
 
 	pendingCalls[player] = true
 	async(function()
-		local active = awaitQuery(
+		local active = awaitReadQuery(
 			"SELECT id FROM service_calls WHERE caller_account_id=? AND status IN ('open','accepted') LIMIT 1",
 			account.id
 		)
@@ -163,6 +185,7 @@ local function createServiceCall(player, account, value)
 			return
 		end
 		notifyPlayer(player, "Zgłoszenie zostało przekazane odpowiedniej służbie.", "success")
+		trackAchievementProgress(player, "dispatch", 1)
 		broadcastDispatchData()
 	end)
 end
@@ -174,7 +197,7 @@ local function acceptServiceCall(player, account, callId)
 		return
 	end
 	async(function()
-		local active = awaitQuery(
+		local active = awaitReadQuery(
 			"SELECT id FROM service_calls WHERE responder_account_id=? AND status='accepted' LIMIT 1",
 			account.id
 		)
@@ -182,7 +205,7 @@ local function acceptServiceCall(player, account, callId)
 			notifyPlayer(player, "Najpierw zakończ już przyjęte zgłoszenie.", "error")
 			return
 		end
-		local rows = awaitQuery(
+		local rows = awaitReadQuery(
 			"SELECT service, pos_x, pos_y, pos_z, interior_id, dimension_id FROM service_calls WHERE id=? AND status='open' LIMIT 1",
 			callId
 		)
@@ -224,7 +247,7 @@ end
 
 local function completeServiceCall(player, account, callId)
 	async(function()
-		local rows = awaitQuery(
+		local rows = awaitReadQuery(
 			[[SELECT caller_account_id, service, pos_x, pos_y, pos_z, interior_id, dimension_id
 				FROM service_calls WHERE id=? AND responder_account_id=? AND status='accepted' LIMIT 1]],
 			callId,
@@ -243,7 +266,7 @@ local function completeServiceCall(player, account, callId)
 			return
 		end
 		local distance = distanceFromPoint(player, { tonumber(call.pos_x), tonumber(call.pos_y), tonumber(call.pos_z) })
-		if distance > 10 then
+		if distance > RPG_CONFIG.emergencyCalls.nearbyArrivalDistance then
 			notifyPlayer(player, "Podejdź bliżej miejsca zdarzenia.", "error")
 			return
 		end
@@ -263,13 +286,31 @@ local function completeServiceCall(player, account, callId)
 				caller
 				and getElementDimension(caller) == tonumber(call.dimension_id)
 				and getElementInterior(caller) == tonumber(call.interior_id)
-				and distanceFromPoint(caller, { tonumber(call.pos_x), tonumber(call.pos_y), tonumber(call.pos_z) }) <= 12
+				and distanceFromPoint(caller, { tonumber(call.pos_x), tonumber(call.pos_y), tonumber(call.pos_z) }) <= RPG_CONFIG.emergencyCalls.treatmentDistance
 			then
-				setElementHealth(caller, math.min(100, getElementHealth(caller) + 50))
+				setElementHealth(
+					caller,
+					math.min(
+						RPG_CONFIG.gameplay.health.maximum,
+						getElementHealth(caller) + RPG_CONFIG.emergencyCalls.treatmentRestore
+					)
+				)
 				notifyPlayer(caller, "Ratownik udzielił Ci pomocy.", "success")
+				grantPlayerSkillExperience(player, "ems_treatment", 15)
+				trackCityProjectProgress(player, "city_safety", 1)
 			end
 		end
-		giveMoneyToPlayer(player, RPG_CONFIG.emergencyCalls.completionReward, "obsługa zgłoszenia")
+		local skillByService = { police = "police_dispatch", fire = "fire_dispatch", ems = "ems_dispatch" }
+		local serviceSkill = skillByService[call.service]
+		local reward = RPG_CONFIG.emergencyCalls.completionReward
+		if serviceSkill then
+			reward = math.floor(reward * getPlayerSkillRewardMultiplier(player, serviceSkill))
+			grantPlayerSkillExperience(player, serviceSkill, 20)
+		end
+		giveMoneyToPlayer(player, reward, "obsługa zgłoszenia")
+		if call.service == "ems" and recordWorkJobProgress then recordWorkJobProgress(player, "paramedic", 1) end
+		trackAchievementProgress(player, "dispatch_response", 1)
+		trackCityProjectProgress(player, "city_safety", 1)
 		notifyPlayer(player, "Zgłoszenie zamknięte. Otrzymujesz wynagrodzenie.", "success")
 		broadcastDispatchData()
 	end)
@@ -298,19 +339,19 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, val
 		return
 	end
 	if action == "refreshDispatch" then
-		if checkRateLimit(player, "refreshDispatch", 2000) then
+		if checkRateLimit(player, "refreshDispatch", RPG_CONFIG.emergencyCalls.refreshCooldownMs) then
 			sendDispatchData(player)
 		end
 		return
 	end
 	if action == "createServiceCall" then
-		if checkRateLimit(player, "createServiceCall", 5000) then
+		if checkRateLimit(player, "createServiceCall", RPG_CONFIG.emergencyCalls.createCooldownMs) then
 			createServiceCall(player, account, value)
 		end
 		return
 	end
 	local callId = math.floor(tonumber(value) or 0)
-	if callId < 1 or not checkRateLimit(player, "dispatchCall", 1200) then
+	if callId < 1 or not checkRateLimit(player, "dispatchCall", RPG_CONFIG.emergencyCalls.actionCooldownMs) then
 		return
 	end
 	if action == "acceptServiceCall" then
@@ -325,12 +366,13 @@ end)
 addEventHandler("onResourceStart", resourceRoot, function()
 	whenDatabaseReady(function()
 		awaitQuery(
-			[[UPDATE service_calls SET status='expired', closed_at=CURRENT_TIMESTAMP
+			([[UPDATE service_calls SET status='expired', closed_at=CURRENT_TIMESTAMP
 				WHERE status IN ('open','accepted')
-				AND created_at < CURRENT_TIMESTAMP - INTERVAL 30 MINUTE]]
+				AND created_at < CURRENT_TIMESTAMP - INTERVAL %d MINUTE]]):format(RPG_CONFIG.emergencyCalls.expireAfterMinutes)
 		)
 		awaitQuery(
-			"DELETE FROM service_calls WHERE created_at < CURRENT_TIMESTAMP - INTERVAL 90 DAY"
+			("DELETE FROM service_calls WHERE created_at < CURRENT_TIMESTAMP - INTERVAL %d DAY"):
+				format(RPG_CONFIG.emergencyCalls.deleteAfterDays)
 		)
 	end)
 end)
@@ -338,6 +380,7 @@ end)
 addEventHandler("onPlayerQuit", root, function()
 	local account = getAccountForPlayer(source)
 	pendingCalls[source] = nil
+	lastDispatchRecipients[source] = nil
 	if account then
 		async(function()
 			awaitQuery(

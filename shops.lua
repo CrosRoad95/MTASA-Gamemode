@@ -1,23 +1,13 @@
-local itemCatalog = {
-	water = { label = "Woda", price = 150 },
-	sandwich = { label = "Kanapka", price = 450 },
-	medkit = { label = "Apteczka", price = 2500 },
-	repairkit = { label = "Zestaw naprawczy", price = 4000 },
-	phone = { label = "Smartfon", price = 30000 },
-}
-
-local outfitCatalog = {
-	[7] = 80000,
-	[15] = 120000,
-	[23] = 95000,
-	[29] = 75000,
-	[46] = 150000,
-	[60] = 110000,
-}
-
 local function isPlayerAtShop(player, shopName)
 	local shop = RPG_CONFIG.shops[shopName]
-	return shop and distanceFromPoint(player, shop.position) <= 12
+	return shop and distanceFromPoint(player, shop.position) <= RPG_CONFIG.gameplay.distances.shop
+end
+
+local farmRawItems = { wheat = true, corn = true, tomato = true, potato = true, strawberry = true, pumpkin = true, carrot = true, onion = true, grape = true }
+
+local function isFarmSupplyItem(itemName)
+	itemName = tostring(itemName or "")
+	return itemName:match("^farm_") ~= nil or itemName:match("^seed_") ~= nil or farmRawItems[itemName] == true
 end
 
 addEventHandler("rpg:internalAction", resourceRoot, function(player, action, value)
@@ -37,9 +27,10 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, val
 			return
 		end
 
-		local item = itemCatalog[tostring(value or "")]
+		local item = RPG_CONFIG.itemCatalog[tostring(value or "")]
 		local account = getAccountForPlayer(player)
-		if not item then
+		if not item or isFarmSupplyItem(value) then
+			if isFarmSupplyItem(value) then notifyPlayer(player, "Produkty i nasiona farmy kupisz w gospodarstwie albo w sklepie gracza.", "info") end
 			return
 		end
 		if account.moneyCents < item.price then
@@ -50,6 +41,7 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, val
 		account.moneyCents = account.moneyCents - item.price
 		setPlayerMoney(player, math.floor(account.moneyCents / 100))
 		giveItemToPlayer(player, value, 1)
+		trackAchievementProgress(player, "purchase", 1)
 		savePlayerAccount(player)
 		triggerClientEvent(
 			player,
@@ -70,7 +62,13 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, val
 		end
 
 		local skin = tonumber(value)
-		local price = skin and outfitCatalog[skin]
+		local price
+		for _, outfit in ipairs(RPG_CONFIG.clothingCatalog) do
+			if tonumber(outfit.model) == skin then
+				price = tonumber(outfit.price)
+				break
+			end
+		end
 		local account = getAccountForPlayer(player)
 		if not price then
 			return
@@ -103,6 +101,7 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, val
 			account.wardrobe[#account.wardrobe + 1] = skin
 			account.skin = skin
 			setElementModel(player, skin)
+			trackAchievementProgress(player, "clothing", 1)
 			setPlayerMoney(player, math.floor(account.moneyCents / 100))
 			triggerClientEvent(
 				player,
@@ -119,30 +118,53 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, val
 	end
 
 	if action == "useItem" then
+		if not checkRateLimit(player, "useItem", RPG_CONFIG.gameplay.cooldownsMs.useItem) then
+			return
+		end
 		local item = tostring(value or "")
 		local account = getAccountForPlayer(player)
 		if (account.inventory[item] or 0) < 1 then
 			notifyPlayer(player, "Nie masz tego przedmiotu.", "error")
 			return
 		end
+		local catalogItem = RPG_CONFIG.itemCatalog[item]
+		if catalogItem and type(catalogItem.consumption) == "table" then
+			if type(consumeProducedFood) == "function" then consumeProducedFood(player, item) end
+			return
+		end
 
 		if item == "medkit" then
-			setElementHealth(player, math.min(100, getElementHealth(player) + 50))
+			setElementHealth(
+				player,
+				math.min(
+					RPG_CONFIG.gameplay.health.maximum,
+					getElementHealth(player) + RPG_CONFIG.gameplay.health.medkitRestore
+				)
+			)
 		elseif item == "repairkit" then
 			local vehicle = getPedOccupiedVehicle(player)
 			if not vehicle or not getVehicleOwnerForPlayer(player, vehicle) then
 				notifyPlayer(
 					player,
-					"Zestaw naprawczy działa przy Twoim prywatnym aucie.",
+					"Zestaw naprawczy działa przy Twoim lub organizacyjnym aucie.",
 					"error"
 				)
 				return
 			end
 			fixVehicle(vehicle)
-			setElementHealth(vehicle, 1000)
+			setElementHealth(vehicle, RPG_CONFIG.gameplay.vehicle.maximumHealth)
 			setVehicleWheelStates(vehicle, 0, 0, 0, 0)
 			saveOwnedVehicle(vehicle)
+			trackAchievementProgress(player, "tuning", 1)
 		elseif item == "water" or item == "sandwich" then
+			local needName = item == "water" and "thirst" or "hunger"
+			local restored = item == "water"
+				and RPG_CONFIG.survival.consumption.water
+				or RPG_CONFIG.survival.consumption.sandwich
+			if not adjustPlayerNeed(player, needName, restored) then
+				notifyPlayer(player, "Potrzeba jest juz uzupelniona.", "info")
+				return
+			end
 			notifyPlayer(
 				player,
 				item == "water" and "Wypito wodę." or "Zjedzono kanapkę.",
@@ -155,6 +177,9 @@ addEventHandler("rpg:internalAction", resourceRoot, function(player, action, val
 
 		giveItemToPlayer(player, item, -1)
 		savePlayerAccount(player)
+		if item == "water" or item == "sandwich" then
+			trackAchievementProgress(player, "survival_item", 1)
+		end
 	end
 end)
 
@@ -187,5 +212,10 @@ addCommandHandler("warsztat", function(player)
 end)
 
 function isClothingSkinAvailable(skin)
-	return outfitCatalog[tonumber(skin)] ~= nil
+	for _, outfit in ipairs(RPG_CONFIG.clothingCatalog) do
+		if tonumber(outfit.model) == tonumber(skin) then
+			return true
+		end
+	end
+	return false
 end

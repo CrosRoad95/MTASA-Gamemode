@@ -5,12 +5,17 @@ local function jailNow()
 	return getRealTime().timestamp
 end
 
-function loadLawRecord(account)
-	awaitQuery("INSERT IGNORE INTO law_records (account_id) VALUES (?)", account.id)
-	local rows = awaitQuery(
-		"SELECT wanted_level, jail_until, last_crime FROM law_records WHERE account_id=? LIMIT 1",
-		account.id
-	)
+function loadLawRecord(account, rows)
+	if not rows then
+		local reads = awaitQueries({
+			{ sql = "INSERT IGNORE INTO law_records (account_id) VALUES (?)", params = { account.id } },
+			{
+				sql = "SELECT wanted_level, jail_until, last_crime FROM law_records WHERE account_id=? LIMIT 1",
+				params = { account.id },
+			},
+		})
+		rows = reads and reads[2] and reads[2].rows
+	end
 	local row = rows and rows[1]
 	account.wantedLevel = row and tonumber(row.wanted_level) or 0
 	account.jailUntil = row and tonumber(row.jail_until) or false
@@ -47,7 +52,7 @@ function addWantedLevel(player, levels, reason)
 		RPG_CONFIG.law.maxWantedLevel,
 		oldLevel + math.max(1, math.floor(tonumber(levels) or 1))
 	)
-	account.lastCrime = tostring(reason or "Naruszenie prawa"):sub(1, 180)
+	account.lastCrime = tostring(reason or "Naruszenie prawa"):sub(1, RPG_CONFIG.law.crimeDescriptionMaxLength)
 	if account.wantedLevel == oldLevel then
 		return false
 	end
@@ -118,7 +123,7 @@ function applyJailIfNeeded(player, account)
 		if (tonumber(current.jailUntil) or 0) <= jailNow() then
 			releaseFromJail(target)
 		end
-	end, 1000, 0, player)
+	end, RPG_CONFIG.law.jailUpdateIntervalMs, 0, player)
 	return true
 end
 
@@ -129,12 +134,16 @@ local function sendWantedList(player)
 	end
 	async(function()
 		local rows = awaitQuery(
-			[[SELECT a.username, l.wanted_level, l.last_crime
+			([[SELECT l.account_id, a.username, l.wanted_level, l.last_crime
 				FROM law_records l JOIN accounts a ON a.id=l.account_id
-				WHERE l.wanted_level > 0 ORDER BY l.wanted_level DESC, a.username LIMIT 100]]
+				WHERE l.wanted_level > 0 ORDER BY l.wanted_level DESC, a.username LIMIT %d]]):
+				format(RPG_CONFIG.law.wantedListMaximumRows)
 		)
 		if not isElement(player) then
 			return
+		end
+		for _, suspect in ipairs(rows or {}) do
+			suspect.online = getOnlinePlayerByAccountId(suspect.account_id) ~= false
 		end
 		triggerClientEvent(player, "rpg:lawData", resourceRoot, rows or {})
 	end)
@@ -159,9 +168,100 @@ local function isNearSameWorld(first, second, distance)
 	return getDistanceBetweenPoints3D(x, y, z, tx, ty, tz) <= distance
 end
 
+local function findOnlineAccount(accountId)
+	return getOnlinePlayerByAccountId(accountId)
+end
+
+local function issueFine(player, payload)
+	local officer = getAccountForPlayer(player)
+	if not officer or officer.faction ~= "police" or not isPlayerOnFactionDuty(player, "police") then
+		notifyPlayer(player, "Mandaty moĹĽe wystawiaÄ‡ policjant na sĹ‚uĹĽbie.", "error")
+		return
+	end
+	if not checkRateLimit(player, "policeFine", RPG_CONFIG.law.fineCooldownMs or 3000) then return end
+	local targetId, amountCents, fineReason = tostring(payload or ""):match("^(%d+)|(%d+)|(.+)$")
+	local target = findOnlineAccount(targetId)
+	local reason = tostring(fineReason or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	local cents = math.floor(tonumber(amountCents) or 0)
+	if not target or target == player or not isNearSameWorld(player, target, RPG_CONFIG.law.fineDistance)
+		or cents < RPG_CONFIG.law.fineMinimum or cents > RPG_CONFIG.law.fineMaximum
+		or reason == "" or #reason > RPG_CONFIG.law.fineReasonMaxLength then
+		notifyPlayer(player, "Wybierz osobę w pobliżu, podaj prawidłową kwotę i powód mandatu.", "error")
+		return
+	end
+	local targetAccount = getAccountForPlayer(target)
+	async(function()
+		local _, affected = awaitQuery("UPDATE accounts SET money=money-? WHERE id=? AND money>=?",
+			moneyToDatabase(cents), targetAccount.id, moneyToDatabase(cents))
+		if not affected or affected < 1 then
+			notifyPlayer(player, "Gracz nie ma wystarczającej gotówki.", "error")
+			return
+		end
+		local _, inserted = awaitQuery(
+			"INSERT INTO police_tickets (officer_account_id, target_account_id, amount, reason) VALUES (?, ?, ?, ?)",
+			officer.id, targetAccount.id, moneyToDatabase(cents), reason)
+		if not inserted or inserted < 1 then
+			awaitQuery("UPDATE accounts SET money=money+? WHERE id=?", moneyToDatabase(cents), targetAccount.id)
+			notifyPlayer(player, "Nie udało się zapisać mandatu.", "error")
+			return
+		end
+		targetAccount.moneyCents = targetAccount.moneyCents - cents
+		setPlayerMoney(target, math.floor(targetAccount.moneyCents / 100))
+		triggerClientEvent(target, "rpg:moneyUpdated", resourceRoot, targetAccount.moneyCents, -cents, "mandat")
+		grantPlayerSkillExperience(player, "police_fines", 10)
+		local fineSkillLevel = type(getPlayerSkillLevel) == "function" and getPlayerSkillLevel(player, "police_fines") or 1
+		local safetyContribution = 1 + math.floor(math.max(0, (tonumber(fineSkillLevel) or 1) - 1) / 10)
+		trackCityProjectProgress(player, "city_safety", safetyContribution)
+		notifyPlayer(target, "Mandat: " .. moneyToDatabase(cents) .. " zł. Powód: " .. reason, "error")
+		notifyPlayer(player, "Mandat zapisano i pobrano należność.", "success")
+	end)
+end
+
+local function arrestPlayer(player, targetId)
+	if getFactionForPlayer(player) ~= "police" or not isPlayerOnFactionDuty(player, "police") then
+		notifyPlayer(player, "Aresztować może policjant na służbie.", "error")
+		return
+	end
+	local target = findOnlineAccount(targetId)
+	if not target or target == player or not isNearSameWorld(player, target, RPG_CONFIG.law.arrestDistance)
+		or not isPlayerRestrained(target) or getWantedLevel(target) < 1 then
+		notifyPlayer(player, "Podejdź do zakutego, poszukiwanego gracza.", "error")
+		return
+	end
+	local account = getAccountForPlayer(target)
+	local wanted = getWantedLevel(target)
+	local duration = wanted * RPG_CONFIG.law.secondsPerWantedLevel
+	account.wantedLevel = 0
+	account.jailUntil = jailNow() + duration
+	account.lastCrime = false
+	async(function()
+		awaitQuery("UPDATE law_records SET wanted_level=0, jail_until=?, last_crime=NULL WHERE account_id=?",
+			account.jailUntil, account.id)
+	end)
+	setElementFrozen(target, false)
+	removePlayerRestraint(target)
+	applyJailIfNeeded(target, account)
+	local reward = math.floor(RPG_CONFIG.law.arrestRewardCents * getFactionServiceMultiplier(player)
+		* getPlayerSkillRewardMultiplier(player, "police_arrest"))
+	giveMoneyToPlayer(player, reward, "aresztowanie poszukiwanego")
+	notifyPlayer(player, ("Aresztowano gracza na %d min. Premia: %s zĹ‚."):format(
+		math.ceil(duration / 60), moneyToDatabase(reward)), "success")
+	trackAchievementProgress(player, "law_enforcement", 1)
+	grantPlayerSkillExperience(player, "police_arrest", 25)
+	trackCityProjectProgress(player, "city_safety", 1)
+end
+
 addEventHandler("rpg:internalAction", resourceRoot, function(player, action, value)
 	if action == "refreshWanted" then
 		sendWantedList(player)
+		return
+	end
+	if action == "issuePoliceFine" then
+		issueFine(player, value)
+		return
+	end
+	if action == "arrestWantedPlayer" then
+		arrestPlayer(player, value)
 		return
 	end
 	if action == "setWaypointToPlayer" then
@@ -184,88 +284,22 @@ addCommandHandler("wanted", function(player)
 end)
 
 addCommandHandler("mandat", function(player, _, targetName, amountText, ...)
-	local account = getAccountForPlayer(player)
-	if not account or account.faction ~= "police" or not isPlayerOnFactionDuty(player, "police") then
-		notifyPlayer(player, "Mandaty może wystawiać policjant na służbie.", "error")
-		return
-	end
 	local target = findPlayerByName(targetName)
-	local reason = table.concat({ ... }, " "):gsub("^%s+", ""):gsub("%s+$", "")
-	local amount = amountText and tonumber(amountText:gsub(",", "."))
+	local account = target and getAccountForPlayer(target)
+	local amount = tonumber((amountText or ""):gsub(",", "."))
 	local cents = amount and math.floor(amount * 100 + 0.5) or 0
-	if not target or target == player or not isPlayerLoggedIn(target)
-		or not isNearSameWorld(player, target, 5)
-		or cents < RPG_CONFIG.law.fineMinimum or cents > RPG_CONFIG.law.fineMaximum
-		or reason == "" or #reason > 180
-	then
-		notifyPlayer(player, "Użycie: /mandat nick kwota powód (do 25 000 zł, w pobliżu gracza).", "error")
-		return
-	end
-
-	local targetAccount = getAccountForPlayer(target)
-	async(function()
-		local _, affected = awaitQuery(
-			"UPDATE accounts SET money=money-? WHERE id=? AND money>=?",
-			moneyToDatabase(cents),
-			targetAccount.id,
-			moneyToDatabase(cents)
-		)
-		if not affected or affected < 1 then
-			notifyPlayer(player, "Gracz nie ma wystarczającej gotówki.", "error")
-			return
-		end
-		local _, inserted = awaitQuery(
-			"INSERT INTO police_tickets (officer_account_id, target_account_id, amount, reason) VALUES (?, ?, ?, ?)",
-			account.id,
-			targetAccount.id,
-			moneyToDatabase(cents),
-			reason
-		)
-		if not inserted or inserted < 1 then
-			awaitQuery("UPDATE accounts SET money=money+? WHERE id=?", moneyToDatabase(cents), targetAccount.id)
-			notifyPlayer(player, "Nie udało się zapisać mandatu.", "error")
-			return
-		end
-		targetAccount.moneyCents = targetAccount.moneyCents - cents
-		setPlayerMoney(target, math.floor(targetAccount.moneyCents / 100))
-		triggerClientEvent(target, "rpg:moneyUpdated", resourceRoot, targetAccount.moneyCents, -cents, "mandat")
-		notifyPlayer(target, "Mandat: " .. moneyToDatabase(cents) .. " zł. Powód: " .. reason, "error")
-		notifyPlayer(player, "Mandat zapisano i pobrano należność.", "success")
-	end)
+	local reason = table.concat({ ... }, " ")
+	issueFine(player, tostring(account and account.id or "") .. "|" .. tostring(cents) .. "|" .. reason)
 end)
 
 addCommandHandler("aresztuj", function(player, _, targetName)
-	if getFactionForPlayer(player) ~= "police" or not isPlayerOnFactionDuty(player, "police") then
-		notifyPlayer(player, "Aresztować może policjant na służbie.", "error")
-		return
-	end
 	local target = findPlayerByName(targetName)
-	if not target or target == player or not isPlayerLoggedIn(target)
-		or not isNearSameWorld(player, target, 6)
-		or not isPlayerRestrained(target)
-		or getWantedLevel(target) < 1
-	then
-		notifyPlayer(player, "Podejdź do zakutego, poszukiwanego gracza. Użycie: /aresztuj nick", "error")
+	local account = target and getAccountForPlayer(target)
+	if not account then
+		notifyPlayer(player, "Wybierz poszukiwana osobe z panelu frakcji F6.", "error")
 		return
 	end
-
-	local account = getAccountForPlayer(target)
-	local wanted = getWantedLevel(target)
-	local duration = wanted * RPG_CONFIG.law.secondsPerWantedLevel
-	account.wantedLevel = 0
-	account.jailUntil = jailNow() + duration
-	account.lastCrime = false
-	async(function()
-		awaitQuery(
-			"UPDATE law_records SET wanted_level=0, jail_until=?, last_crime=NULL WHERE account_id=?",
-			account.jailUntil,
-			account.id
-		)
-	end)
-	setElementFrozen(target, false)
-	removePlayerRestraint(target)
-	applyJailIfNeeded(target, account)
-	notifyPlayer(player, "Aresztowano gracza na " .. math.ceil(duration / 60) .. " min.", "success")
+	arrestPlayer(player, account.id)
 end)
 
 addEventHandler("onPlayerDamage", root, function(attacker)

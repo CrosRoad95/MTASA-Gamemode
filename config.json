@@ -1,0 +1,2162 @@
+{
+  "account": {
+    "maxPassword": 72,
+    "maxUsername": 24,
+    "minPassword": 8,
+    "minUsername": 3,
+    "usernamePattern": "^[%w_]+$",
+    "databaseUsernameLength": 24,
+    "passwordHashAlgorithm": "bcrypt",
+    "authenticationCooldownMs": 1200,
+    "accountHydrationConcurrency": 16
+  },
+  "achievements": {
+    "angler_10": {
+      "description": "Złów 10 ryb.",
+      "goal": 10,
+      "reward": 12000,
+      "title": "Wędkarz",
+      "track": "fish"
+    },
+    "craftsman_5": {
+      "description": "Wytwórz 5 przedmiotów przy warsztacie.",
+      "goal": 5,
+      "reward": 10000,
+      "title": "Rzemieślnik",
+      "track": "craft"
+    },
+    "first_fish": {
+      "description": "Złów swoją pierwszą rybę.",
+      "goal": 1,
+      "reward": 3000,
+      "title": "Pierwsza ryba",
+      "track": "fish"
+    },
+    "first_job": {
+      "description": "Ukończ pierwszą pracę dorywczą.",
+      "goal": 1,
+      "reward": 5000,
+      "title": "Pierwsze zlecenie",
+      "track": "jobs"
+    },
+    "first_property": {
+      "description": "Kup pierwszą nieruchomość.",
+      "goal": 1,
+      "reward": 30000,
+      "title": "Własny kąt",
+      "track": "property"
+    },
+    "first_robbery": {
+      "description": "Ucieknij z gotówką po napadzie na sklep 24/7.",
+      "goal": 1,
+      "reward": 12000,
+      "title": "Nocny skok",
+      "track": "robbery"
+    },
+    "first_vehicle": {
+      "description": "Zdobądź swój pierwszy prywatny pojazd.",
+      "goal": 1,
+      "reward": 20000,
+      "title": "Własne cztery kółka",
+      "track": "vehicle"
+    },
+    "license_b": {
+      "description": "Zdaj egzamin na prawo jazdy kategorii B.",
+      "goal": 1,
+      "reward": 5000,
+      "title": "Pełnoprawny kierowca",
+      "track": "license"
+    },
+    "worker_10": {
+      "description": "Ukończ 10 prac dorywczych.",
+      "goal": 10,
+      "reward": 25000,
+      "title": "Solidny pracownik",
+      "track": "jobs"
+    },
+    "daily_rhythm": {
+      "description": "Odbierz 7 nagród dziennych.",
+      "goal": 7,
+      "reward": 12000,
+      "title": "Rytm miasta",
+      "track": "daily_reward"
+    },
+    "shop_regular": {
+      "description": "Kup 10 przedmiotów w sklepach.",
+      "goal": 10,
+      "reward": 10000,
+      "title": "Stały klient",
+      "track": "purchase"
+    },
+    "fashion_fan": {
+      "description": "Kup 3 różne stroje.",
+      "goal": 3,
+      "reward": 15000,
+      "title": "Nowy styl",
+      "track": "clothing"
+    },
+    "fuel_stop_5": {
+      "description": "Zatankuj prywatny pojazd 5 razy.",
+      "goal": 5,
+      "reward": 10000,
+      "title": "Przezorny kierowca",
+      "track": "refuel"
+    },
+    "garage_expert": {
+      "description": "Wykonaj 5 napraw lub ulepszeń pojazdu.",
+      "goal": 5,
+      "reward": 18000,
+      "title": "Znajomy mechanika",
+      "track": "tuning"
+    },
+    "market_seller": {
+      "description": "Sprzedaj prywatny pojazd na giełdzie.",
+      "goal": 1,
+      "reward": 20000,
+      "title": "Udana transakcja",
+      "track": "market_sale"
+    },
+    "message_10": {
+      "description": "Wyślij 10 wiadomości SMS.",
+      "goal": 10,
+      "reward": 8000,
+      "title": "Zawsze w kontakcie",
+      "track": "sms"
+    },
+    "bank_actions_5": {
+      "description": "Wykonaj 5 operacji wpłaty lub wypłaty.",
+      "goal": 5,
+      "reward": 10000,
+      "title": "Bankujesz regularnie",
+      "track": "bank_transaction"
+    },
+    "bank_transfers_5": {
+      "description": "Wyślij 5 przelewów do innych graczy.",
+      "goal": 5,
+      "reward": 10000,
+      "title": "Bezgotówkowo",
+      "track": "bank_transfer"
+    },
+    "organization_founder": {
+      "description": "Załóż organizację graczy.",
+      "goal": 1,
+      "reward": 25000,
+      "title": "Lider ekipy",
+      "track": "organization"
+    },
+    "organized_member": {
+      "description": "Dołącz do organizacji graczy.",
+      "goal": 1,
+      "reward": 10000,
+      "title": "Drużynowy",
+      "track": "organization_join"
+    },
+    "home_storage": {
+      "description": "Przenieś 25 przedmiotów do lub ze schowka domu.",
+      "goal": 25,
+      "reward": 12000,
+      "title": "Dobrze zaopatrzony dom",
+      "track": "storage"
+    },
+    "dispatcher": {
+      "description": "Wyślij 3 zgłoszenia służbom.",
+      "goal": 3,
+      "reward": 9000,
+      "title": "Zawsze pod telefonem",
+      "track": "dispatch"
+    },
+    "first_responder": {
+      "description": "Obsłuż pierwsze zgłoszenie jako służba.",
+      "goal": 1,
+      "reward": 15000,
+      "title": "Na wezwanie",
+      "track": "dispatch_response"
+    },
+    "paramedic_5": {
+      "description": "Udziel pomocy medycznej 5 razy.",
+      "goal": 5,
+      "reward": 15000,
+      "title": "Pewna ręka ratownika",
+      "track": "paramedic_heal"
+    },
+    "firefighter_5": {
+      "description": "Ugasić 5 pożarów.",
+      "goal": 5,
+      "reward": 15000,
+      "title": "Pogromca płomieni",
+      "track": "fire_extinguished"
+    },
+    "law_enforcement_5": {
+      "description": "Zatrzymaj 5 poszukiwanych osób.",
+      "goal": 5,
+      "reward": 18000,
+      "title": "Prawo i porządek",
+      "track": "law_enforcement"
+    },
+    "daily_contracts_5": {
+      "description": "Odbierz 5 nagród za zlecenia dnia.",
+      "goal": 5,
+      "reward": 12000,
+      "title": "Sumienny wykonawca",
+      "track": "daily_contract"
+    },
+    "careful_survivor": {
+      "description": "Użyj 10 produktów żywnościowych lub napojów.",
+      "goal": 10,
+      "reward": 8000,
+      "title": "Zadbana postać",
+      "track": "survival_item"
+    },
+    "rare_catch": {
+      "description": "Złów 5 rzadkich ryb.",
+      "goal": 5,
+      "reward": 15000,
+      "title": "Szczęście wędkarza",
+      "track": "rare_fish"
+    },
+    "team_player": {
+      "description": "Ukończ 5 wspólnych prac w załodze.",
+      "goal": 5,
+      "reward": 30000,
+      "title": "Zgrana załoga",
+      "track": "coop"
+    },
+    "level_5": {
+      "description": "Awansuj na 5. poziom.",
+      "goal": 4,
+      "reward": 10000,
+      "title": "Coraz wyżej",
+      "track": "level"
+    },
+    "level_10": {
+      "description": "Awansuj na 10. poziom.",
+      "goal": 9,
+      "reward": 25000,
+      "title": "Weteran miasta",
+      "track": "level"
+    },
+    "worker_25": {
+      "description": "Ukończ 25 prac dorywczych.",
+      "goal": 25,
+      "reward": 50000,
+      "title": "Fachowiec",
+      "track": "jobs"
+    },
+    "homeowner_3": {
+      "description": "Kup 3 nieruchomości.",
+      "goal": 3,
+      "reward": 50000,
+      "title": "Właściciel dzielnicy",
+      "track": "property"
+    },
+    "vehicle_collector_3": {
+      "description": "Zdobądź 3 prywatne pojazdy.",
+      "goal": 3,
+      "reward": 50000,
+      "title": "Kolekcjoner kluczyków",
+      "track": "vehicle"
+    },
+    "first_rental": {
+      "description": "Wynajmij nieruchomość na co najmniej tydzień.",
+      "goal": 1,
+      "reward": 12000,
+      "title": "Własny adres",
+      "track": "property_rent"
+    },
+    "landlord_5": {
+      "description": "Odbierz 5 opłat za najem nieruchomości.",
+      "goal": 5,
+      "reward": 20000,
+      "title": "Dobry gospodarz",
+      "track": "rental_income"
+    }
+  },
+  "dailyContracts": {
+    "enabled": true,
+    "activeCount": 3,
+    "refreshCooldownMs": 1500,
+    "contracts": {
+      "city_worker": {
+        "label": "Praca dla miasta",
+        "description": "Ukończ 2 dowolne zlecenia dorywcze.",
+        "track": "jobs",
+        "goal": 2,
+        "reward": 12000
+      },
+      "angler": {
+        "label": "Świeży połów",
+        "description": "Złów 3 ryby.",
+        "track": "fish",
+        "goal": 3,
+        "reward": 9000
+      },
+      "craftsman": {
+        "label": "Rzemieślnik dnia",
+        "description": "Wytwórz 2 przedmioty.",
+        "track": "craft",
+        "goal": 2,
+        "reward": 10000
+      },
+      "new_wheels": {
+        "label": "Nowe cztery kółka",
+        "description": "Kup pojazd prywatny lub z giełdy.",
+        "track": "vehicle",
+        "goal": 1,
+        "reward": 18000
+      },
+      "first_home": {
+        "label": "Własny kąt",
+        "description": "Kup nieruchomość.",
+        "track": "property",
+        "goal": 1,
+        "reward": 15000
+      },
+      "night_shift": {
+        "label": "Nocna zmiana",
+        "description": "Ukończ napad w jednym ze sklepów 24/7.",
+        "track": "robbery",
+        "goal": 1,
+        "reward": 14000
+      },
+      "community_event": {
+        "label": "Zycie miasta",
+        "description": "Wez udzial w wydarzeniu graczy lub zorganizuj je dla innych.",
+        "track": "community_event",
+        "goal": 1,
+        "reward": 12000
+      },
+      "business_delivery": {
+        "label": "Dostawa dla biznesu",
+        "description": "Dostarcz 2 ladunki do oddzialow graczy.",
+        "track": "business_delivery",
+        "goal": 2,
+        "reward": 18000
+      },
+      "business_service": {
+        "label": "Firma na obrotach",
+        "description": "Wykonaj 2 platne uslugi dla klientow firmy.",
+        "track": "business_service",
+        "goal": 2,
+        "reward": 16000
+      },
+      "farm_delivery": {
+        "label": "Lokalny dostawca",
+        "description": "Zrealizuj 2 dostawy lub kontrakty produktow farmy.",
+        "track": "farm_delivery",
+        "goal": 2,
+        "reward": 20000
+      },
+      "farm_production": {
+        "label": "Z farmy na rynek",
+        "description": "Odbierz 3 gotowe partie produkcji z budynkow farmy.",
+        "track": "farm_production",
+        "goal": 3,
+        "reward": 14000
+      },
+      "farm_livestock": {
+        "label": "Opieka nad hodowla",
+        "description": "Nakarm zwierzeta pasza przygotowana z plonow farmy.",
+        "track": "farm_livestock",
+        "goal": 10,
+        "reward": 16000
+      },
+      "farm_trade": {
+        "label": "Rolnik na rynku",
+        "description": "Sprzedaj plony lub produkty farmy graczom albo firmom.",
+        "track": "farm_trade",
+        "goal": 3,
+        "reward": 18000
+      },
+      "warehouse_sorting": {
+        "label": "Sprawny magazyn",
+        "description": "Poprawnie zeskanuj 5 ladunkow na zmianie magazynowej.",
+        "track": "warehouse_sorting",
+        "goal": 5,
+        "reward": 14000
+      },
+      "safe_driver": {
+        "label": "Bezpieczny kierowca",
+        "description": "Zdobądź prawo jazdy kategorii B.",
+        "track": "license",
+        "goal": 1,
+        "reward": 12000
+      }
+    }
+  },
+  "playerEvents": {
+    "quizDurationSeconds": 20,
+    "quizRounds": 5,
+    "quizRewardsCents": [15000, 10000, 5000],
+    "raceRouteJobKey": "taxi",
+    "raceStartRadius": 30,
+    "raceCheckpointRadius": 14,
+    "raceMaximumSeconds": 900,
+    "raceRewardsCents": [30000, 20000, 10000],
+    "derbyArenaRadius": 120,
+    "derbyMaximumSeconds": 300,
+    "derbyMaximumParticipants": 32,
+    "derbyRewardsCents": [40000, 25000, 15000],
+    "derbySkillExperience": 25,
+    "quizQuestions": [
+      { "prompt": "Los Santos jest jednym z miast w stanie San Andreas.", "answerIndex": 1 },
+      { "prompt": "Grove Street Families kojarzy się z kolorem niebieskim.", "answerIndex": 2 },
+      { "prompt": "Mount Chiliad znajduje się w GTA: San Andreas.", "answerIndex": 1 },
+      { "prompt": "Las Venturas jest miastem inspirowanym Las Vegas.", "answerIndex": 1 },
+      { "prompt": "CJ to skrót od Carl Johnson.", "answerIndex": 1 },
+      { "prompt": "San Fierro jest odpowiednikiem San Francisco.", "answerIndex": 1 },
+      { "prompt": "GTA: San Andreas obejmuje trzy fikcyjne miasta: Los Santos, San Fierro i Las Venturas.", "answerIndex": 1 },
+      { "prompt": "MTA:SA pozwala wielu graczom spotkać się w jednym świecie gry.", "answerIndex": 1 },
+      { "prompt": "W tym gamemode łowienie ryb rozpoczyna się podczas jazdy samochodem.", "answerIndex": 2 },
+      { "prompt": "Projekty miasta w tym gamemode odnawiają się co tydzień.", "answerIndex": 1 },
+      { "prompt": "Panel firm graczy pozwala wystawiać faktury.", "answerIndex": 1 },
+      { "prompt": "Na wydarzenie graczy można zapisać się w panelu CEF.", "answerIndex": 1 },
+      { "prompt": "Akcja GTA: San Andreas rozpoczyna się w 1992 roku.", "answerIndex": 1 },
+      { "prompt": "Los Santos jest inspirowane Los Angeles.", "answerIndex": 1 },
+      { "prompt": "CJ wraca do Los Santos po śmierci swojej matki.", "answerIndex": 1 },
+      { "prompt": "Pierwsza misja fabularna GTA: San Andreas nosi nazwę Big Smoke.", "answerIndex": 2 },
+      { "prompt": "Sweet jest starszym bratem CJ-a.", "answerIndex": 1 },
+      { "prompt": "Grove Street Families są kojarzeni z kolorem zielonym.", "answerIndex": 1 },
+      { "prompt": "Ballas noszą charakterystyczne zielone barwy Grove Street Families.", "answerIndex": 2 },
+      { "prompt": "San Fierro jest inspirowane San Francisco.", "answerIndex": 1 },
+      { "prompt": "Las Venturas jest inspirowane Las Vegas.", "answerIndex": 1 },
+      { "prompt": "W GTA: San Andreas można jeździć na rowerze.", "answerIndex": 1 },
+      { "prompt": "W GTA: San Andreas nie ma spadochronów.", "answerIndex": 2 },
+      { "prompt": "Mount Chiliad znajduje się na wsi, poza Los Santos.", "answerIndex": 1 },
+      { "prompt": "Oficer Frank Tenpenny jest członkiem policji w fabule gry.", "answerIndex": 1 },
+      { "prompt": "The Truth mieszka na pustyni w okolicy San Fierro.", "answerIndex": 2 },
+      { "prompt": "Catalina jest siostrą CJ-a.", "answerIndex": 2 },
+      { "prompt": "W GTA: San Andreas można kupować nieruchomości.", "answerIndex": 1 },
+      { "prompt": "Verdant Meadows to opuszczone lotnisko na pustyni.", "answerIndex": 1 },
+      { "prompt": "Wang Cars jest związane z wątkiem fabularnym w San Fierro.", "answerIndex": 1 },
+      { "prompt": "San Fierro znajduje się na wschód od Las Venturas.", "answerIndex": 2 },
+      { "prompt": "MTA:SA umożliwia wspólną rozgrywkę wielu osobom w świecie GTA: San Andreas.", "answerIndex": 1 },
+      { "prompt": "Samoloty można pilotować w GTA: San Andreas.", "answerIndex": 1 },
+      { "prompt": "Wszystkie misje GTA: San Andreas trzeba ukończyć wyłącznie pieszo.", "answerIndex": 2 }
+    ]
+  },
+  "cityProjects": {
+    "enabled": true,
+    "projects": {
+      "city_work": {
+        "label": "Miasto w ruchu",
+        "description": "Wspólnie ukończcie 350 prac dorywczych. Każde zakończone zlecenie pomaga całemu miastu.",
+        "track": "city_work",
+        "goal": 350,
+        "personalGoal": 3,
+        "rewardCents": 14000
+      },
+      "city_services": {
+        "label": "Lokalne firmy",
+        "description": "Zrealizujcie 180 usług i dostaw oferowanych przez firmy graczy.",
+        "track": "city_services",
+        "goal": 180,
+        "personalGoal": 2,
+        "rewardCents": 16000
+      },
+      "city_food": {
+        "label": "Pełne półki",
+        "description": "Dostarczcie miastu 300 zbiorów z farm graczy.",
+        "track": "city_food",
+        "goal": 300,
+        "personalGoal": 5,
+        "rewardCents": 12000
+      },
+      "city_trade": {
+        "label": "Ruch lokalnego handlu",
+        "description": "Zrealizujcie 500 zakupow w sklepach graczy, wymian na gieldzie farmy i dostaw miedzy oddzialami firm.",
+        "track": "city_trade",
+        "goal": 500,
+        "personalGoal": 5,
+        "rewardCents": 16000
+      },
+      "city_crafts": {
+        "label": "Lokalne rzemioslo",
+        "description": "Wyprodukujcie i dostarczcie 120 wyrobow tekstylnych z tkalni farmowych.",
+        "track": "city_crafts",
+        "goal": 120,
+        "personalGoal": 3,
+        "rewardCents": 18000
+      },
+      "city_safety": {
+        "label": "Bezpieczny stan",
+        "description": "Zrealizujcie 180 interwencji policji, straży pożarnej i pogotowia.",
+        "track": "city_safety",
+        "goal": 180,
+        "personalGoal": 3,
+        "rewardCents": 18000
+      },
+      "city_events": {
+        "label": "Wspólne miasto",
+        "description": "Organizujcie wydarzenia i potwierdźcie obecność 80 uczestników.",
+        "track": "city_events",
+        "goal": 80,
+        "personalGoal": 1,
+        "rewardCents": 20000
+      }
+    }
+  },
+  "activities": {
+    "crafting": {
+      "nearbyDistance": 8,
+      "recipes": {
+        "fish_stew": {
+          "amount": 1,
+          "label": "Zupa rybna",
+          "skill": "food_cooking",
+          "requires": {
+            "fish": 1,
+            "farm_flour": 1,
+            "farm_milk": 1
+          }
+        },
+        "farm_omelette": {
+          "amount": 2,
+          "label": "Omlet farmerski",
+          "skill": "food_cooking",
+          "station": "kitchen",
+          "requires": { "farm_egg": 2, "farm_cheese": 1 }
+        },
+        "farm_pancakes": {
+          "amount": 2,
+          "label": "Nalesniki mleczne",
+          "skill": "food_cooking",
+          "station": "kitchen",
+          "requires": { "farm_flour": 2, "farm_egg": 1, "farm_milk": 1 }
+        },
+        "farm_apple_tart": {
+          "amount": 1,
+          "label": "Tarta jablkowa",
+          "skill": "food_cooking",
+          "station": "kitchen",
+          "requires": { "farm_apple": 2, "farm_flour": 1, "farm_egg": 1 }
+        },
+        "farm_bacon_melt": {
+          "amount": 1,
+          "label": "Tost z boczkiem i serem",
+          "skill": "food_cooking",
+          "station": "kitchen",
+          "requires": { "farm_bacon": 1, "farm_cheese": 1, "farm_bread": 1 }
+        },
+        "farm_orange_smoothie": {
+          "amount": 1,
+          "label": "Koktajl jablkowo-pomaranczowy",
+          "skill": "food_cooking",
+          "station": "kitchen",
+          "requires": { "farm_apple": 1, "farm_orange": 1, "farm_milk": 1 }
+        },
+        "fishing_rod": {
+          "amount": 1,
+          "label": "Wędka",
+          "requires": {
+            "drewno": 3,
+            "ruda": 1
+          }
+        },
+        "repairkit": {
+          "amount": 1,
+          "label": "Zestaw naprawczy",
+          "requires": {
+            "drewno": 2,
+            "ruda": 2
+          }
+        }
+      },
+      "station": {
+        "label": "Warsztat rzemieślniczy",
+        "position": [
+          2644,
+          -2039,
+          13.5
+        ]
+      },
+      "kitchenStation": {
+        "label": "Kuchnia gospodarstwa",
+        "position": [-133, -94, 2.1]
+      }
+    },
+    "dailyReward": {
+      "baseReward": 2500,
+      "streakCap": 7
+    },
+    "fishing": {
+      "durationMs": 9000,
+      "fishPrice": 350,
+      "nearbyDistance": 8,
+      "maximumSkill": 100,
+      "rareBaseChancePercent": 8,
+      "rareChancePerSkill": 6,
+      "rareChanceMaximumPercent": 25,
+      "randomRange": 100,
+      "spots": [
+        {
+          "label": "Molo w Los Santos",
+          "position": [
+            2315,
+            -2362,
+            13.5
+          ]
+        }
+      ]
+    }
+  },
+  "skills": {
+    "experiencePerLevel": 250,
+    "jobExperiencePerLevel": 500,
+    "maximumLevel": 50,
+    "rewardBonusPercentPerLevel": 0.25,
+    "catalog": {
+      "farm_logistics": { "domain": "activity", "category": "Rolnictwo", "label": "Logistyka rolna", "description": "Dostawy produktow gospodarstwa do odbiorcow w stanie San Andreas." },
+      "farm_cooperation": { "domain": "activity", "category": "Rolnictwo", "label": "Wspolpraca rolnicza", "description": "Wspolne dostawy rozwijaja umiejetnosc i zwiekszaja limit pojedynczej dostawy do zamowienia." },
+      "farm_market": { "domain": "activity", "category": "Rolnictwo", "label": "Handel rolny", "description": "Rozwój handlu rolnego zwiększa limit aktywnych ofert i obniża prowizję ze sprzedaży." },
+      "food_processing": { "domain": "activity", "category": "Rolnictwo", "label": "Przetw\u00f3rstwo rolne", "description": "Obs\u0142uga m\u0142yna, prasy, piekarni i mleczarni oraz \u0142a\u0144cuch\u00f3w produkcji." },
+      "food_cooking": { "domain": "activity", "category": "Rzemioslo i gastronomia", "label": "Kuchnia rybna", "description": "Premia do szansy na dodatkowe porcje potraw z ryb i produktow gospodarstwa." },
+      "farm_textiles": { "domain": "activity", "category": "Rolnictwo", "label": "Przetw\u00f3rstwo w\u0142\u00f3kiennicze", "description": "Wytwarzanie tkanin i wyrob\u00f3w z we\u0142ny w tkalni gospodarstwa." },
+      "animal_husbandry": { "domain": "activity", "category": "Rolnictwo", "label": "Hodowla zwierz\u0105t", "description": "Karmienie zwierz\u0105t, rozw\u00f3j budynk\u00f3w hodowlanych i zbi\u00f3r produkt\u00f3w." },
+      "farm_orchards": { "domain": "activity", "category": "Rolnictwo", "label": "Sadownictwo", "description": "Sadzenie drzew owocowych, zbiory wielocykliczne i piel\u0119gnacja sadu." },
+      "farming": { "domain": "activity", "category": "Aktywnosci", "label": "Rolnictwo", "description": "Dzierzawa dzialek, sezonowe uprawy, nawadnianie i sprzedaz plonow." },
+      "police_arrest": { "domain": "faction", "category": "Policja", "label": "Interwencje i aresztowania", "description": "Skuteczne zatrzymania poszukiwanych osób." },
+      "police_fines": { "domain": "faction", "category": "Policja", "label": "Kontrole i mandaty", "description": "Co 10 poziomow prawidlowe mandaty wnosza dodatkowy wklad do miejskiego projektu bezpieczenstwa." },
+      "police_dispatch": { "domain": "faction", "category": "Policja", "label": "Obsługa zgłoszeń", "description": "Realizacja zgłoszeń oraz zabezpieczanie zdarzeń." },
+      "fire_extinguish": { "domain": "faction", "category": "Straż pożarna", "label": "Gaszenie pożarów", "description": "Ugaszone ogniska i pożary podczas służby." },
+      "fire_dispatch": { "domain": "faction", "category": "Straż pożarna", "label": "Ratownictwo techniczne", "description": "Realizacja zgłoszeń ratowniczych." },
+      "ems_treatment": { "domain": "faction", "category": "Pogotowie", "label": "Pierwsza pomoc", "description": "Udzielona pomoc rannym graczom." },
+      "ems_dispatch": { "domain": "faction", "category": "Pogotowie", "label": "Ratownictwo medyczne", "description": "Realizacja zgłoszeń medycznych." },
+      "fishing": { "domain": "activity", "category": "Aktywności", "label": "Wędkarstwo", "description": "Złowione ryby rozwijają połów i szansę na rzadką zdobycz." },
+      "crafting": { "domain": "activity", "category": "Aktywności", "label": "Rzemiosło", "description": "Wytworzone przedmioty rozwijają znajomość receptur." },
+      "daily_reward": { "domain": "activity", "category": "Aktywności", "label": "Regularność", "description": "Odebrane nagrody dzienne rozwijają premię stażową." },
+      "contracts": { "domain": "activity", "category": "Aktywności", "label": "Zlecenia dzienne", "description": "Ukończone kontrakty i cele dnia." },
+      "community_events": { "domain": "activity", "category": "Spolecznosc", "label": "Wydarzenia graczy", "description": "Potwierdzona frekwencja rozwija umiejetnosc organizatora i odblokowuje do 6 otwartych wydarzen." },
+      "street_racing": { "domain": "activity", "category": "Sport motorowy", "label": "Wyscigi uliczne", "description": "Poziom specjalizacji zwieksza wyplate za miejsca na podium w wyscigach graczy." },
+      "vehicle_derby": { "domain": "activity", "category": "Sport motorowy", "label": "Derby samochodowe", "description": "Poziom specjalizacji zwieksza nagrody za miejsca na podium w derby graczy." },
+      "business_delivery": { "domain": "activity", "category": "Praca i biznes", "label": "Transport firmowy", "description": "Dostarczone ładunki rozwijają specjalizację logistyki." },
+      "business_procurement": { "domain": "activity", "category": "Praca i biznes", "label": "Zaopatrzenie firmy", "description": "Zakupy hurtowe, planowanie zapasow i rozliczanie dostaw dla firmy." },
+      "airport_operations": { "domain": "activity", "category": "Transport", "label": "Obsluga lotniska", "description": "Listy kontrolne rozwijaja specjalizacje i zwiekszaja wynagrodzenie za zmiane." },
+      "warehouse_operations": { "domain": "activity", "category": "Transport", "label": "Operacje magazynowe", "description": "Sortowanie manifestow rozwija obsluge ladunkow i zwieksza wyplate za zmiane magazynowa." },
+      "business_services": { "domain": "activity", "category": "Praca i biznes", "label": "Obsluga uslug", "description": "Poziom specjalizacji zwieksza wynagrodzenie za zmiany biznesowe." },
+      "vehicle_maintenance": { "domain": "activity", "category": "Motoryzacja", "label": "Mechanika pojazdowa", "description": "Naprawy silnika podczas aktywnej zmiany warsztatu rozwijaja fach; poziom obniża klientom koszt robocizny." },
+      "robbery": { "domain": "activity", "category": "Przestępczość", "label": "Napady na sklepy", "description": "Ukończone napady rozwijają doświadczenie; każdy poziom daje niewielką premię do zdobyczy." },
+      "city_projects": { "domain": "activity", "category": "Spolecznosc", "label": "Projekty miasta", "description": "Kazdy poziom zwieksza nagrode za odebrany wklad w projekty miasta." }
+    }
+  },
+  "autosaveMinutes": 5,
+  "banks": [
+    {
+      "label": "Bank Los Santos",
+      "position": [
+        1463.9,
+        -1010.5,
+        26.8
+      ]
+    },
+    {
+      "label": "Bankomat Market",
+      "position": [
+        2105.4,
+        -1806.7,
+        13.5
+      ]
+    }
+  ],
+  "database": {
+    "charset": "utf8mb4",
+    "host": "127.0.0.1",
+    "name": "sanandreas_rpg",
+    "password": "rpg_local_change_me",
+    "port": 3307,
+    "readConnectionCount": 4,
+    "maxConcurrentQueries": 64,
+    "maxQueuedQueries": 4096,
+    "user": "rpg"
+  },
+  "drivingLicense": {
+    "fee": 500,
+    "model": 405,
+    "interactionDistance": 12,
+    "maximumSpeed": 160,
+    "minimumVehicleHealth": 650,
+    "refundPercentOnFailure": 50,
+    "schoolVehicleOffset": [4, 0, 0],
+    "schoolVehicleRotation": 90,
+    "route": [
+      [
+        1170,
+        -1254,
+        15.2
+      ],
+      [
+        1293,
+        -1375,
+        13.5
+      ],
+      [
+        1428,
+        -1573,
+        13.5
+      ],
+      [
+        1538,
+        -1731,
+        13.5
+      ],
+      [
+        1451,
+        -1808,
+        13.5
+      ]
+    ],
+    "school": {
+      "x": 1096,
+      "y": -1204,
+      "z": 17
+    }
+  },
+  "emergencyCalls": {
+    "completionReward": 5000,
+    "maxDescriptionLength": 180,
+    "minDescriptionLength": 8,
+    "nearbyArrivalDistance": 10,
+    "treatmentDistance": 12,
+    "treatmentRestore": 50,
+    "refreshCooldownMs": 2000,
+    "createCooldownMs": 5000,
+    "actionCooldownMs": 1200,
+    "listWindowMinutes": 30,
+    "maximumListRows": 50,
+    "expireAfterMinutes": 30,
+    "deleteAfterDays": 90,
+    "services": {
+      "ems": "Pogotowie ratunkowe",
+      "fire": "Straż pożarna",
+      "police": "Policja"
+    }
+  },
+  "fireIncidents": {
+    "enabled": true,
+    "spawnIntervalMs": 240000,
+    "spawnChancePercent": 60,
+    "maximumActive": 1,
+    "incidentLifetimeMinutes": 8,
+    "maximumSpawnDistance": 250,
+    "visualSyncDistance": 350,
+    "visualSyncIntervalMs": 5000,
+    "extinguishDistance": 18,
+    "extinguishCooldownMs": 1200,
+    "rewardCents": 7500,
+    "fireSize": 1.8,
+    "locations": [
+      { "label": "Idlewood", "position": [1950.4, -1785.2, 13.4] },
+      { "label": "Market", "position": [1019.6, -1114.8, 23.9] },
+      { "label": "Commerce", "position": [1688.1, -1892.5, 13.5] },
+      { "label": "East Los Santos", "position": [2391.4, -1532.2, 23.8] },
+      { "label": "Glen Park", "position": [1988.3, -1211.6, 23.9] },
+      { "label": "Verdant Bluffs", "position": [1114.5, -2034.2, 69.0] },
+      { "label": "Jefferson", "position": [2205.7, -1182.9, 25.7] },
+      { "label": "Mulholland Intersection", "position": [1368.4, -815.1, 67.0] }
+    ],
+    "patchOffsets": [[-3, 0, 0], [1, -2, 0], [2, 2, 0]]
+  },
+  "factions": {
+    "serviceSpawnOffset": [4, 0, 0],
+    "serviceBonusTiers": [
+      { "minutes": 261, "multiplier": 1.05 },
+      { "minutes": 601, "multiplier": 1.10 },
+      { "minutes": 1001, "multiplier": 1.20 },
+      { "minutes": 2001, "multiplier": 1.25 }
+    ],
+    "emsTreatmentRewardCents": 1500,
+    "serviceTimeSaveIntervalMs": 60000,
+    "fireExtinguishDistance": 18,
+    "handcuffDistance": 4,
+    "towDistance": 10,
+    "towCooldownMs": 3000,
+    "treatmentDistance": 5,
+    "treatmentCooldownMs": 1200,
+    "radioMessageMaxLength": 180,
+    "radioCooldownMs": 1000,
+    "factionsChatColor": [100, 200, 255],
+    "ems": {
+      "color": [
+        55,
+        190,
+        135
+      ],
+      "label": "Pogotowie ratunkowe",
+      "spawn": {
+        "rotation": 270,
+        "x": 1178.4,
+        "y": -1323.2,
+        "z": 14.1
+      },
+      "serviceModel": 416
+    },
+    "fire": {
+      "color": [
+        230,
+        85,
+        40
+      ],
+      "label": "Straż pożarna",
+      "spawn": {
+        "rotation": 270,
+        "x": 1767.2,
+        "y": -1698.3,
+        "z": 13.5
+      },
+      "serviceModel": 407
+    },
+    "police": {
+      "color": [
+        55,
+        125,
+        235
+      ],
+      "label": "Policja",
+      "spawn": {
+        "rotation": 90,
+        "x": 1552.1,
+        "y": -1675.5,
+        "z": 16.2
+      },
+      "serviceModel": 596
+    }
+  },
+  "farm": {
+    "maximumLeasedPlotsPerAccount": 2,
+    "maximumPendingWorkerApplications": 5
+  },
+  "fuel": {
+    "capacity": 60,
+    "consumptionLitersPer100Km": 8,
+    "pricePerLiter": 650,
+    "stations": [
+      {
+        "label": "Stacja Idlewood",
+        "position": [
+          1928.7,
+          -1776.2,
+          13.4
+        ]
+      },
+      {
+        "label": "Stacja Market",
+        "position": [
+          1005.6,
+          -939.3,
+          42.2
+        ]
+      },
+      {
+        "label": "Stacja Dillimore",
+        "position": [
+          658.2,
+          -565.7,
+          16.3
+        ]
+      }
+    ]
+  },
+  "jobs": {
+    "bus": {
+      "description": "Obsługuj przystanki komunikacji miejskiej.",
+      "label": "Kierowca autobusu",
+      "level": 2,
+      "pay": 320,
+      "route": [
+        [
+          1481,
+          -1738,
+          13.4
+        ],
+        [
+          1173,
+          -1323,
+          14.1
+        ],
+        [
+          2132,
+          -1150,
+          24.1
+        ],
+        [
+          1812,
+          -1908,
+          13.4
+        ]
+      ],
+      "start": [
+        1812,
+        -1908,
+        13.4
+      ],
+      "vehicleModel": 431
+    },
+    "cleaner": {
+      "description": "Odbieraj odpady na wyznaczonej trasie.",
+      "label": "Pracownik komunalny",
+      "level": 1,
+      "pay": 230,
+      "route": [
+        [
+          2211.2,
+          -1875,
+          13.5
+        ],
+        [
+          2033,
+          -1906,
+          13.5
+        ],
+        [
+          1895,
+          -2024,
+          13.5
+        ]
+      ],
+      "start": [
+        2167,
+        -1974,
+        13.5
+      ],
+      "vehicleModel": 408
+    },
+    "coop": {
+      "cooperative": true,
+      "description": "Wspólnie z drugim graczem przenieś ładunek do celu.",
+      "label": "Ekipa przeprowadzkowa (co-op)",
+      "level": 3,
+      "pay": 700,
+      "route": [
+        [
+          1285,
+          -1028,
+          32.1
+        ],
+        [
+          1481,
+          -1738,
+          13.4
+        ]
+      ],
+      "start": [
+        1038,
+        -1028,
+        32.1
+      ],
+      "vehicleModel": 498
+    },
+    "courier_coop": {
+      "cooperative": true,
+      "description": "Dostarczaj paczki po mie\u015Bcie w dwuosobowej ekipie kurierskiej.",
+      "label": "Kurier zespo\u0142owy",
+      "level": 2,
+      "pay": 260,
+      "route": [
+        [1154.7, -1416.1, 13.2],
+        [1833.5, -1842.8, 13.4],
+        [2171.3, -1785, 13.4]
+      ],
+      "start": [1322.2, -1743.4, 13.4],
+      "vehicleModel": 482
+    },
+    "courier": {
+      "description": "Dostarczaj paczki po Los Santos.",
+      "label": "Kurier",
+      "level": 1,
+      "pay": 180,
+      "route": [
+        [
+          1154.7,
+          -1416.1,
+          13.2
+        ],
+        [
+          1833.5,
+          -1842.8,
+          13.4
+        ],
+        [
+          2171.3,
+          -1785,
+          13.4
+        ]
+      ],
+      "start": [
+        1322.2,
+        -1743.4,
+        13.4
+      ],
+      "vehicleModel": 482
+    },
+    "lumber": {
+      "description": "Zbieraj drewno w lesie i dostarczaj je do tartaku.",
+      "itemReward": {
+        "amount": 1,
+        "name": "drewno"
+      },
+      "label": "Drwal",
+      "level": 3,
+      "pay": 390,
+      "route": [
+        [
+          -478,
+          -175,
+          78.2
+        ],
+        [
+          -444,
+          -223,
+          78.2
+        ],
+        [
+          -507,
+          -251,
+          78.2
+        ],
+        [
+          -571,
+          -210,
+          78.2
+        ]
+      ],
+      "start": [
+        -544,
+        -186,
+        78.4
+      ],
+      "vehicleModel": 515
+    },
+    "miner": {
+      "description": "Pracuj przy wydobyciu i dostarcz urobek.",
+      "itemReward": {
+        "amount": 1,
+        "name": "ruda"
+      },
+      "label": "Górnik",
+      "level": 4,
+      "pay": 620,
+      "route": [
+        [
+          -244,
+          1404,
+          27.8
+        ],
+        [
+          -261,
+          1394,
+          27.8
+        ],
+        [
+          -279,
+          1383,
+          27.8
+        ],
+        [
+          -223,
+          1409,
+          27.8
+        ]
+      ],
+      "start": [
+        -223,
+        1409,
+        27.8
+      ]
+    },
+    "taxi": {
+      "description": "Przewoź pasażerów między punktami miasta.",
+      "label": "Taksówkarz",
+      "level": 2,
+      "pay": 300,
+      "route": [
+        [
+          1481,
+          -1738,
+          13.4
+        ],
+        [
+          1173,
+          -1323,
+          14.1
+        ],
+        [
+          2132,
+          -1150,
+          24.1
+        ]
+      ],
+      "start": [
+        1807,
+        -1911,
+        13.4
+      ],
+      "vehicleModel": 420
+    },
+    "trucker": {
+      "description": "Realizuj dłuższe zlecenia transportowe.",
+      "label": "Kierowca ciężarówki",
+      "level": 4,
+      "pay": 550,
+      "route": [
+        [
+          1494,
+          -1738,
+          13.4
+        ],
+        [
+          1040,
+          -1028,
+          32.1
+        ],
+        [
+          2197,
+          -2261,
+          13.5
+        ]
+      ],
+      "start": [
+        2197,
+        -2261,
+        13.5
+      ],
+      "vehicleModel": 514
+    },
+    "warehouse": {
+      "description": "Zbieraj i dostarczaj ładunki w magazynie.",
+      "label": "Magazynier",
+      "level": 2,
+      "pay": 350,
+      "route": [
+        [
+          2180,
+          -2258,
+          13.5
+        ],
+        [
+          2206,
+          -2233,
+          13.5
+        ],
+        [
+          2164,
+          -2275,
+          13.5
+        ]
+      ],
+      "start": [
+        2164,
+        -2275,
+        13.5
+      ]
+    },
+    "airport_ground": {
+      "description": "Obsluz odcinek bagazowy, dokumenty lotu i przygotowanie postoju w CEF. Kazdy poprawny checklist rozlicza czesc zmiany.",
+      "label": "Agent obs\u0142ugi naziemnej",
+      "level": 2,
+      "pay": 420,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "start": [1486, -2274, 13.5]
+    },
+    "cargo_sorter": {
+      "description": "Skanuj etykiety, zabezpieczaj ladunki i kieruj je do wlasciwych stref w magazynie.",
+      "label": "Operator sortowni",
+      "level": 2,
+      "pay": 390,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "start": [2164, -2275, 13.5]
+    },
+    "farmhand": {
+      "description": "Prowadz uprawe i hodowle. Sadzenie, pielegnacja, karmienie i zbiory zaliczaja sie do zmiany.",
+      "label": "Pracownik farmy",
+      "level": 1,
+      "pay": 420,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "start": [-133, -94, 2.1]
+    },
+    "angler": {
+      "description": "Low ryby na wedke. Kazdy udany polow przybliza do wyplaty za zmiane.",
+      "label": "Rybak",
+      "level": 1,
+      "pay": 320,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "start": [2315, -2362, 13.5]
+    },
+    "craftsman": {
+      "description": "Wytwarzaj narzedzia i sprzet w warsztacie rzemieslniczym.",
+      "label": "Rzemieslnik warsztatowy",
+      "level": 2,
+      "pay": 360,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "start": [2644, -2039, 13.5]
+    },
+    "paramedic": {
+      "description": "Udzielaj pomocy medycznej podczas sluzby EMS. Kazdy skuteczny zabieg liczy sie do zmiany.",
+      "label": "Ratownik medyczny",
+      "level": 3,
+      "pay": 600,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "requiredFaction": "ems",
+      "start": [1178.4, -1323.2, 14.1]
+    },
+    "firefighter": {
+      "description": "Gas ogniska pozarow podczas sluzby SAFD. Za udzial w akcjach otrzymasz wyplate za zmiane.",
+      "label": "Strazak miejski",
+      "level": 3,
+      "pay": 650,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "requiredFaction": "fire",
+      "start": [1767.2, -1698.3, 13.5]
+    },
+    "mechanic": {
+      "description": "Naprawiaj silniki klientow na stanowisku tuningowym lub w warsztacie firmy.",
+      "label": "Mechanik pojazdowy",
+      "level": 2,
+      "pay": 520,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "businessShiftType": "workshop",
+      "start": [2644, -2039, 13.5]
+    },
+    "shop_clerk": {
+      "description": "Obsluguj sprzedaz w sklepach nalezacych do firm. Sprzedany towar rozlicza zmiane.",
+      "label": "Kasjer sklepu",
+      "level": 1,
+      "pay": 280,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "businessShiftType": "shop",
+      "start": [1833, -1842, 13.5]
+    },
+    "fuel_attendant": {
+      "description": "Obsluguj tankowania klientow na stacjach paliw prowadzonych przez firmy.",
+      "label": "Pracownik stacji paliw",
+      "level": 1,
+      "pay": 320,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "businessShiftType": "fuel_station",
+      "start": [1928.7, -1776.2, 13.4]
+    },
+    "service_advisor": {
+      "description": "Przyjmuj i rozliczaj zamowienia uslug w punktach biznesowych.",
+      "label": "Doradca serwisowy",
+      "level": 2,
+      "pay": 420,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "businessShiftType": "service",
+      "start": [1481.2, -1738.4, 13.5]
+    },
+    "farm_processor": {
+      "description": "Odbieraj gotowe produkty z mlyna, piekarni, prasy i pozostalych budynkow farmy.",
+      "label": "Operator przetworni rolnej",
+      "level": 2,
+      "pay": 400,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "start": [-133, -94, 2.1]
+    },
+    "farm_chef": {
+      "description": "Przygotowuj posilki z jaj, mleka, serow, owocow i wypiekow z gospodarstw. Kazda potrawa zalicza sie do platnej zmiany kuchennej.",
+      "label": "Kucharz gospodarstwa",
+      "level": 2,
+      "pay": 430,
+      "workMode": true,
+      "tasksPerShift": 5,
+      "start": [-133, -94, 2.1]
+    }
+  },
+  "law": {
+    "assaultCooldownMs": 12000,
+    "assaultWanted": 1,
+    "arrestRewardCents": 2500,
+    "fineMaximum": 2500000,
+    "fineMinimum": 1000,
+    "fineDistance": 5,
+    "fineReasonMaxLength": 180,
+    "arrestDistance": 6,
+    "wantedListMaximumRows": 100,
+    "crimeDescriptionMaxLength": 180,
+    "jailUpdateIntervalMs": 1000,
+    "jail": {
+      "dimension": 0,
+      "interior": 3,
+      "position": [
+        197.7,
+        173.8,
+        1003
+      ],
+      "releasePosition": [
+        1544,
+        -1675,
+        13.5
+      ]
+    },
+    "maxWantedLevel": 5,
+    "murderWanted": 2,
+    "secondsPerWantedLevel": 60
+  },
+  "organization": {
+    "creationFee": 2500000,
+    "nameMax": 32,
+    "nameMin": 3,
+    "invitationLifetimeMs": 300000,
+    "inviteCooldownMs": 2000,
+    "chatMaxLength": 240,
+    "chatHistoryLimit": 40,
+    "chatCooldownMs": 900,
+    "treasuryCooldownMs": 1200,
+    "managementCooldownMs": 1500,
+    "fleetAutoStoreMs": 180000
+  },
+  "phone": {
+    "maxMessageLength": 280,
+    "numberPrefix": "555",
+    "smsFee": 100,
+    "numberDigits": 12,
+    "messageHistoryLimit": 50,
+    "sendCooldownMs": 1200,
+    "incomingRefreshCooldownMs": 3000
+  },
+  "administration": {
+    "rankNames": {
+      "1": "Moderator",
+      "2": "Administrator",
+      "3": "Właściciel"
+    },
+    "chatColor": [255, 150, 70],
+    "infoColor": [120, 190, 255],
+    "errorColor": [255, 90, 90],
+    "warningColor": [255, 180, 80],
+    "maxReasonLength": 180,
+    "maxChatLength": 180,
+    "maxOnlineAdminRows": 100,
+    "maxApplicationRows": 12,
+    "maxFactionPanelRows": 100,
+    "factionPanelCooldownMs": 1500,
+    "moneyMaximum": 9999999999,
+    "levelMinimum": 1,
+    "levelMaximum": 1000,
+    "commands": {
+      "help": "adminhelp",
+      "admins": "admins",
+      "chat": "a",
+      "kick": "kickrpg",
+      "ban": "banrpg",
+      "setMoney": "setmoney",
+      "setLevel": "setlevel",
+      "setFaction": "setfaction",
+      "addAdmin": "adminadd",
+      "removeAdmin": "admindel",
+      "applications": "factionapps",
+      "acceptApplication": "acceptfaction",
+      "rejectApplication": "rejectfaction",
+      "goto": "goto",
+      "bring": "gethere"
+    },
+    "rankAliases": {
+      "moderator": 1,
+      "admin": 2,
+      "owner": 3
+    }
+  },
+  "properties": [
+    {
+      "exterior": [
+        2104.2,
+        -1789.2,
+        13.5
+      ],
+      "interior": [
+        223.1,
+        1287.1,
+        1082.1
+      ],
+      "interiorId": 1,
+      "key": "idlewood_01",
+      "name": "Dom przy Idlewood",
+      "price": 850000,
+      "rentPriceCents": 18000
+    },
+    {
+      "exterior": [
+        1411.8,
+        -1700.4,
+        13.5
+      ],
+      "interior": [
+        2496,
+        -1692,
+        1014.7
+      ],
+      "interiorId": 3,
+      "key": "commerce_01",
+      "name": "Mieszkanie w Commerce",
+      "price": 1250000,
+      "rentPriceCents": 25000
+    },
+    {
+      "exterior": [
+        2229.3,
+        -1721.7,
+        13.5
+      ],
+      "interior": [
+        260.9,
+        1238,
+        1084.3
+      ],
+      "interiorId": 5,
+      "key": "jefferson_01",
+      "name": "Dom w Jefferson",
+      "price": 1750000,
+      "rentPriceCents": 32000
+    }
+  ],
+  "propertyStorage": {
+    "enabled": true,
+    "maximumSlots": 30,
+    "maximumStack": 500,
+    "cooldownMs": 1000,
+    "blockedItems": ["phone"]
+  },
+  "propertyRentals": {
+    "enabled": true,
+    "termDays": 7,
+    "maximumActivePerTenant": 2,
+    "minimumWeeklyRentCents": 5000,
+    "maximumWeeklyRentCents": 250000,
+    "cooldownMs": 1500,
+    "ui": {
+      "pageDescription": "Zakup, wystawienie oferty, najem i przedłużenie umowy są dostępne przy wejściu nieruchomości.",
+      "rentalHint": "Właściciel może wystawić lokal na tygodniowy najem. Opłata trafia do jego konta bankowego.",
+      "helpText": "F5 → Nieruchomości: wystaw lokal, najmij się u właściciela lub przedłuż umowę.",
+      "ownerStatus": "Twoja nieruchomość",
+      "availableStatus": "Wolna oferta najmu",
+      "occupiedStatus": "Wynajęta graczowi: {tenant}",
+      "closedStatus": "Właściciel nie wynajmuje tego lokalu",
+      "rentButton": "Najmij na {days} dni · {price}/tydzień",
+      "renewButton": "Przedłuż najem o {days} dni · {price}",
+      "cancelButton": "Zakończ najem",
+      "toggleOpenButton": "Wystaw w najmie",
+      "toggleClosedButton": "Wycofaj ofertę",
+      "savePriceButton": "Zapisz cenę najmu",
+      "rentPriceLabel": "Czynsz tygodniowy",
+      "buyButton": "Kup przy wejściu",
+      "ownedButton": "Twoja nieruchomość",
+      "priceLabel": "Cena zakupu",
+      "ownerLabel": "Właściciel: {owner}",
+      "tenantUntil": "Najem do: {date}",
+      "landlordHint": "Najem rozliczany jest z góry; wpływy trafiają na konto bankowe właściciela.",
+      "tenantHint": "Najem daje dostęp do wnętrza, ale nie do schowka właściciela.",
+      "disabledStatus": "Najem nieruchomości jest wyłączony."
+    },
+    "messages": {
+      "disabled": "System najmu jest wyłączony.",
+      "tooFar": "Zarządzanie najmem wymaga podejścia do wejścia nieruchomości.",
+      "notOwner": "Tylko właściciel może zmieniać ofertę najmu.",
+      "notTenant": "Ta nieruchomość nie należy do Ciebie i nie masz aktywnego najmu.",
+      "activeTenant": "Nie można wycofać oferty, gdy lokal ma aktywnego najemcę.",
+      "listingOpened": "Nieruchomość jest teraz dostępna do wynajęcia.",
+      "listingClosed": "Oferta najmu została wycofana.",
+      "rentPriceSaved": "Zapisano tygodniowy czynsz.",
+      "invalidRentPrice": "Czynsz musi mieścić się w skonfigurowanym przedziale.",
+      "unavailable": "Ta nieruchomość nie ma aktywnej oferty najmu.",
+      "cannotRentOwn": "Nie możesz wynająć własnej nieruchomości.",
+      "occupied": "Ta nieruchomość ma już aktywnego najemcę.",
+      "tenantLimit": "Masz już maksymalną liczbę aktywnych najemów.",
+      "insufficientFunds": "Brakuje gotówki na opłacenie najmu.",
+      "paymentFailed": "Nie udało się rozliczyć najmu. Środki zostały zwrócone.",
+      "rented": "Umowa najmu została zawarta. Dostęp do nieruchomości aktywowano.",
+      "renewed": "Najem został przedłużony, a opłata trafiła do właściciela.",
+      "rentReceived": "Otrzymano opłatę za najem nieruchomości.",
+      "moneyReason": "opłata za najem",
+      "notTenant": "Nie masz aktywnego najmu tej nieruchomości.",
+      "cancelled": "Najem zakończono. Opłata za rozpoczęty okres nie podlega zwrotowi."
+    }
+  },
+  "resourceName": "sanandreas_rpg",
+  "shops": {
+    "clothes": {
+      "label": "Sklep odzieżowy Binco",
+      "position": [
+        2244,
+        -1665,
+        15.5
+      ]
+    },
+    "items": {
+      "label": "Sklep 24/7",
+      "position": [
+        1833,
+        -1842,
+        13.5
+      ]
+    },
+    "tuning": {
+      "label": "Warsztat tuningowy",
+      "position": [
+        2644,
+        -2039,
+        13.5
+      ]
+    }
+  },
+  "serverName": "San Andreas RPG",
+  "roleplay": {
+    "enabled": true,
+    "localRadius": 22,
+    "messageMaxLength": 180,
+    "cooldownMs": 1000,
+    "trySuccessChancePercent": 50,
+    "sayColor": [235, 239, 245],
+    "meColor": [192, 153, 235],
+    "doColor": [113, 205, 179],
+    "trySuccessColor": [107, 210, 143],
+    "tryFailureColor": [231, 125, 134],
+    "ui": {
+      "navLabel": "Interakcje RP",
+      "title": "Interakcje RP",
+      "description": "Pisz lokalnie z graczami w pobliżu. Wiadomości są widoczne w tym samym wnętrzu i wymiarze.",
+      "quickTitle": "Interakcje RP",
+      "quickDescription": "Rozmawiaj i odgrywaj akcje lokalnie",
+      "messageLabel": "Treść wypowiedzi lub akcji",
+      "messagePlaceholder": "Co mówi lub robi Twoja postać?",
+      "sayLabel": "Powiedz IC",
+      "meLabel": "Akcja /me",
+      "doLabel": "Opis /do",
+      "tryLabel": "Losuj /try"
+    },
+    "messages": {
+      "invalidText": "Wpisz treść interakcji mieszczącą się w limicie."
+    }
+  },
+  "crime": {
+    "enabled": true,
+    "durationMs": 15000,
+    "validationIntervalMs": 500,
+    "startDistance": 4,
+    "cooldownMs": 300000,
+    "storeCooldownMs": 180000,
+    "maximumConcurrentRobberies": 10,
+    "minimumPoliceOnDuty": 0,
+    "storeInterior": 0,
+    "storeDimension": 0,
+    "stores": [
+      { "key": "idlewood", "label": "24/7 · Idlewood", "position": [1833.54, -1843.38, 12.56], "interior": 0, "dimension": 0 },
+      { "key": "mulholland", "label": "24/7 · Mulholland", "position": [1315.49, -897.84, 38.57], "interior": 0, "dimension": 0 },
+      { "key": "creek", "label": "24/7 · Creek", "position": [2884.83, 2453.28, 10.06], "interior": 0, "dimension": 0 },
+      { "key": "starfish_west", "label": "24/7 · Starfish Casino", "position": [2546.71, 1972.28, 9.82], "interior": 0, "dimension": 0 },
+      { "key": "commerce", "label": "24/7 · Commerce", "position": [1352.31, -1758.30, 12.51], "interior": 0, "dimension": 0 },
+      { "key": "mulholland_west", "label": "24/7 · Mulholland West", "position": [1000.33, -919.92, 41.24], "interior": 0, "dimension": 0 },
+      { "key": "fort_carson", "label": "24/7 · Fort Carson", "position": [-181.00, 1034.83, 18.83], "interior": 0, "dimension": 0 },
+      { "key": "whetstone", "label": "24/7 · Whetstone", "position": [-1562.63, -2732.98, 47.74], "interior": 0, "dimension": 0 },
+      { "key": "old_venturas", "label": "24/7 · Old Venturas Strip", "position": [2452.47, 2065.15, 9.85], "interior": 0, "dimension": 0 },
+      { "key": "redsands_east", "label": "24/7 · Redsands East", "position": [1937.25, 2307.17, 9.82], "interior": 0, "dimension": 0 },
+      { "key": "roca_escalante", "label": "24/7 · Roca Escalante", "position": [2247.66, 2396.26, 9.82], "interior": 0, "dimension": 0 },
+      { "key": "starfish_east", "label": "24/7 · Starfish Casino East", "position": [2194.38, 1991.02, 11.30], "interior": 0, "dimension": 0 },
+      { "key": "emerald_isle", "label": "24/7 · The Emerald Isle", "position": [2097.76, 2224.20, 10.06], "interior": 0, "dimension": 0 }
+    ],
+    "alarmWantedLevel": 1,
+    "successWantedLevel": 1,
+    "minimumRewardCents": 8000,
+    "maximumRewardCents": 18000,
+    "alertColor": [255, 115, 90],
+    "ui": {
+      "navLabel": "Napad",
+      "eyebrow": "DZIAŁANIA NIEZGODNE Z PRAWEM",
+      "title": "Napad na sklep 24/7",
+      "description": "Wybierz jeden z trzynastu sklepów 24/7 rozsianych po stanie. Jedź trasą, podejdź pieszo i pozostań na miejscu podczas zbierania gotówki. W różnych punktach mogą trwać osobne napady.",
+      "alertInfo": "Alarm od razu powiadomi policję na służbie i zaznaczy miejsce na radarze.",
+      "policeRequirement": "Minimalna liczba policjantów na służbie: {count}",
+      "durationLabel": "Czas zbierania gotówki: {seconds} s",
+      "rewardLabel": "Możliwa zdobycz: {minimum}–{maximum}",
+      "cardTitle": "Ryzyko i konsekwencje",
+      "buttonLabel": "Rozpocznij napad",
+      "quickDescription": "Ryzyko, alarm i pościg policyjny",
+      "footnote": "Podejdź pieszo do jednego z punktów z listy. Oddalenie się, wejście do pojazdu lub utrata przytomności przerwie akcję.",
+      "helpText": "F5 → Napad: wybierz dostępny sklep z listy. Policjanci na służbie otrzymają alarm i trasę."
+    },
+    "messages": {
+      "active": "Już bierzesz udział w napadzie.",
+      "locationRequired": "Podejdź pieszo do wybranego punktu 24/7, aby rozpocząć napad.",
+      "tooFewPolice": "Na służbie jest zbyt mało policjantów.",
+      "globalCooldown": "Sklep jest chwilowo zabezpieczony po poprzednim napadzie.",
+      "siteActive": "W tym sklepie trwa już napad.",
+      "siteCooldown": "Ten sklep jest chwilowo zabezpieczony po poprzednim napadzie.",
+      "cityActive": "Policja obsługuje już maksymalną liczbę napadów.",
+      "started": "Alarm w {store}. Pozostań na miejscu, aż zbierzesz gotówkę.",
+      "aborted": "Napad przerwany. Nie udało się zdobyć gotówki.",
+      "unconscious": "Napad przerwany po utracie przytomności.",
+      "success": "Napad udany. Zdobyto %d,%02d zł; policja otrzymała alarm.",
+      "policeStart": "Alarm napadu: {store}. Lokalizację zaznaczono na radarze.",
+      "policeEscape": "Alarm: podejrzany opuścił sklep {store}.",
+      "policeSuccess": "Napad na {store}: sprawca uciekł z gotówką. Sprawdź listę poszukiwanych.",
+      "alarmCrime": "Alarm podczas napadu na sklep",
+      "successCrime": "Napad na sklep 24/7"
+    }
+  },
+  "controls": {
+    "help": "F1",
+    "inventory": "F2",
+    "jobs": "F3",
+    "vehicles": "F4",
+    "player": "F5",
+    "dashboard": "F6",
+    "phone": "F7",
+    "admin": "p",
+    "vehicleLock": "l",
+    "close": "escape"
+  },
+  "gameplay": {
+    "distances": {
+      "shop": 12,
+      "jobStart": 18,
+      "jobCheckpoint": 12,
+      "bank": 10,
+      "property": 12,
+      "vehicleMarket": 14,
+      "vehicleLock": 7,
+      "garageStore": 20,
+      "tuningShop": 12,
+      "drivingSchool": 12,
+      "fishingSpot": 8,
+      "craftingStation": 8,
+      "dispatchArrival": 10,
+      "dispatchTreatment": 12,
+      "factionTreatment": 5,
+      "factionDuty": 18,
+      "arrest": 4,
+      "fine": 5
+    },
+    "cooldownsMs": {
+      "authentication": 1200,
+      "job": 1500,
+      "license": 1200,
+      "vehicleLock": 750,
+      "fuel": 1200,
+      "useItem": 750,
+      "bank": 800,
+      "property": 1200,
+      "bankTransfer": 1200,
+      "vehicleMarket": 1200,
+      "organization": 2000,
+      "dispatchRefresh": 2000,
+      "dispatchCreate": 5000,
+      "dispatchAction": 1200,
+      "sms": 1200,
+      "activity": 1000,
+      "achievements": 1000
+    },
+    "limits": {
+      "bankTransferCents": 100000000,
+      "vehicleListingMinCents": 10000,
+      "vehicleListingMaxCents": 100000000000,
+      "marketRows": 100,
+      "phoneDigits": 12,
+      "phoneMessages": 50,
+      "dispatchDescriptionMin": 8,
+      "dispatchRows": 50,
+      "wantedRows": 100,
+      "organizationNameMin": 3,
+      "organizationNameMax": 32,
+      "adminMoneyCents": 999999999999,
+      "adminLevelMin": 1,
+      "adminLevelMax": 1000,
+      "adminApplications": 12,
+      "adminChatLength": 180
+    },
+    "runtime": {
+      "databaseReconnectIntervalMs": 10000,
+      "initialAuthDelayMs": 750,
+      "resourceSaveIntervalMs": 60000,
+      "targetPlayerSlots": 500,
+      "autosaveBatchSize": 10,
+      "autosaveBatchIntervalMs": 500
+    },
+    "economy": {
+      "bankTransferMaximumCents": 100000000,
+      "vehicleListingMinimumCents": 10000,
+      "vehicleListingMaximumCents": 100000000000,
+      "organizationCreationFeeCents": 2500000,
+      "startingMoneyCents": 250000,
+      "dailyRewardBaseCents": 2500
+    },
+    "progression": {
+      "experiencePerLevel": 100,
+      "jobExperience": 30,
+      "coopExperience": 80,
+      "fishingSkillMax": 100,
+      "fishingRareBaseChancePercent": 8,
+      "fishingRareChancePerSkill": 6,
+      "fishingRareChanceMaxPercent": 25,
+      "fishingRandomRange": 100
+    },
+    "vehicle": {
+      "fuelTickMs": 10000,
+      "fuelSaveEveryTicks": 6,
+      "speedConversion": 180,
+      "fuelPrecisionTenths": 10,
+      "minimumRestoredHealth": 250,
+      "maximumHealth": 1000,
+      "defaultSpawnDelayMs": 100,
+      "defaultSpawnOffset": [4, 0, 0],
+      "defaultSpawnRotation": 0,
+      "defaultPaintjob": 0,
+      "maximumPaintjob": 2,
+      "upgradeSlotMax": 16,
+      "doorCount": 6,
+      "panelCount": 7,
+      "lightCount": 4,
+      "wheelCount": 4,
+      "secondsPerHour": 3600,
+      "distancePerHundredKm": 100000,
+      "defaultColors": [255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "vehicleLockCooldownMs": 750,
+      "fuelFillPrecision": 0.1,
+      "spawnMaximumRetries": 20
+    },
+    "health": {
+      "maximum": 100,
+      "medkitRestore": 50,
+      "factionTreatmentRestore": 35,
+      "dispatchTreatmentRestore": 50
+    },
+    "storage": {
+      "propertyDimensionBase": 6000,
+      "propertyExitDimension": 65535
+    }
+  },
+  "presentation": {
+    "browser": {
+      "maxWidth": 1180,
+      "maxHeight": 760,
+      "screenMargin": 40
+    },
+    "hud": {
+      "needsLeft": 36,
+      "needsWidth": 190,
+      "needsHeight": 12,
+      "needsBarGap": 25,
+      "needsBottomOffset": 80,
+      "needsTextOffsetY": 18,
+      "fuelRightOffset": 250,
+      "fuelBottomOffset": 112,
+      "fuelWidth": 210,
+      "fuelHeight": 14,
+      "backgroundColor": [12, 19, 27, 190],
+      "textColor": [245, 248, 252, 235],
+      "fillAlpha": 235,
+      "fuelFillAlpha": 230,
+      "font": "default-bold",
+      "textScale": 1,
+      "labels": {"hunger": "Głód", "thirst": "Pragnienie", "fuel": "Paliwo"}
+    },
+    "blips": {
+      "wantedTarget": {"icon": 0, "size": 2, "color": [245, 90, 75, 255]},
+      "dispatchTarget": {"icon": 0, "size": 2, "color": [75, 175, 245, 255]}
+    },
+    "markers": {
+      "jobCheckpoint": {
+        "radius": 3.5,
+        "color": [55, 180, 245],
+        "alpha": 180
+      },
+      "coopCheckpoint": {
+        "radius": 4,
+        "color": [235, 175, 45],
+        "alpha": 180
+      },
+      "licenseCheckpoint": {
+        "radius": 4,
+        "color": [255, 215, 50],
+        "alpha": 180
+      },
+      "craftingStation": {
+        "radius": 1.5,
+        "color": [235, 150, 65],
+        "alpha": 150,
+        "blipIcon": 27,
+        "blipSize": 2,
+        "blipDistance": 250
+      },
+      "fishingSpot": {
+        "radius": 2,
+        "color": [65, 170, 235],
+        "alpha": 145,
+        "blipIcon": 9,
+        "blipSize": 2,
+        "blipDistance": 250
+      },
+      "bank": {
+        "radius": 1.3,
+        "color": [90, 195, 155],
+        "alpha": 150,
+        "blipIcon": 52,
+        "blipSize": 2,
+        "blipDistance": 250
+      },
+      "vehicleMarket": {
+        "radius": 1.5,
+        "color": [235, 185, 70],
+        "alpha": 160,
+        "blipIcon": 55,
+        "blipSize": 2,
+        "blipDistance": 250
+      },
+      "propertyEntry": {
+        "radius": 1.3,
+        "color": [95, 185, 245],
+        "alpha": 150
+      },
+      "propertyExit": {
+        "radius": 1.1,
+        "color": [245, 185, 85],
+        "alpha": 150
+      },
+      "shop": {
+        "radius": 1.5,
+        "color": [85, 165, 235],
+        "alpha": 160,
+        "blipIcon": 45,
+        "blipSize": 2,
+        "blipDistance": 250
+      },
+      "shopVariants": {
+        "items": {"color": [80, 180, 245], "blipIcon": 17},
+        "clothes": {"color": [180, 105, 240], "blipIcon": 45},
+        "tuning": {"color": [250, 155, 65], "blipIcon": 27}
+      },
+      "jobStart": {
+        "radius": 1.2,
+        "color": [75, 200, 150],
+        "alpha": 130
+      },
+      "drivingSchool": {
+        "radius": 1.5,
+        "color": [75, 175, 245],
+        "alpha": 160,
+        "blipIcon": 55,
+        "blipSize": 2,
+        "blipDistance": 250
+      },
+      "fuelStation": {
+        "radius": 2.5,
+        "color": [245, 180, 55],
+        "alpha": 165,
+        "blipIcon": 55,
+        "blipSize": 2,
+        "blipDistance": 250
+      }
+    },
+    "palette": {
+      "canvas": "#0B0E14",
+      "canvasSoft": "#0B1018",
+      "input": "#0C1119",
+      "surface": "#121722",
+      "surfaceRaised": "#141A24",
+      "surfaceMuted": "#10151E",
+      "surfaceTopbar": "#111721",
+      "surfaceCard": "#17202B",
+      "surfaceCardAlt": "#172130",
+      "border": "#293343",
+      "borderSoft": "#252E3B",
+      "borderMuted": "#303A49",
+      "borderHover": "#3B4656",
+      "borderFocus": "#40546B",
+      "text": "#E9EDF5",
+      "textBright": "#F2F5FA",
+      "textHeading": "#DBE3EE",
+      "textMuted": "#919BAD",
+      "textMutedBright": "#AEB8C8",
+      "textSubtle": "#778294",
+      "danger": "#FF9AA8",
+      "dangerBright": "#FFB1BD",
+      "dangerSurface": "#552D36",
+      "dangerBorder": "#AD5968",
+      "warning": "#F5B45A",
+      "success": "#55BE87",
+      "overlay": "rgba(10, 14, 21, 0.97)",
+      "overlayStrong": "rgba(10, 14, 21, 0.98)",
+      "authShade": "rgba(7, 10, 16, 0.92)",
+      "authShadeSoft": "rgba(13, 19, 29, 0.78)",
+      "shadow": "rgba(0, 0, 0, 0.55)"
+    }
+  },
+  "ui": {
+    "subtitle": "Życie w Los Santos",
+    "authEyebrow": "LOS SANTOS • ROLEPLAY",
+    "serverNameMaxLength": 64,
+    "fontFamily": "Arial, sans-serif",
+    "headingFontFamily": "Manrope, Arial, sans-serif",
+    "layout": {
+      "panelRadius": 22,
+      "cardRadius": 16,
+      "buttonRadius": 10,
+      "sidebarWidth": 228,
+      "topbarHeight": 76,
+      "contentPadding": 28,
+      "cardGap": 14,
+      "buttonHeight": 42,
+      "inputHeight": 44,
+      "baseFontSize": 13,
+      "smallFontSize": 11,
+      "headingFontSize": 26
+    }
+  },
+  "survival": {
+    "enabled": true,
+    "maximum": 100,
+    "tickMs": 60000,
+    "decay": {
+      "hungerPerTick": 1,
+      "thirstPerTick": 2
+    },
+    "consumption": {
+      "sandwich": 35,
+      "water": 45
+    },
+    "healthLossAtZero": 2
+  },
+  "startingMoney": 250000,
+  "theme": {
+    "primary": "#3689E7",
+    "secondary": "#9B7AF6",
+    "opacity": {
+      "primarySoft": 0.16,
+      "primaryGlow": 0.22,
+      "primaryBorder": 0.55,
+      "secondarySoft": 0.16,
+      "secondaryGlow": 0.18,
+      "secondaryBorder": 0.55
+    }
+  },
+  "startingSpawn": {
+    "dimension": 0,
+    "interior": 0,
+    "rotation": 90,
+    "x": 1481.1,
+    "y": -1771.5,
+    "z": 18.8
+  },
+  "vehicleMarket": {
+    "position": [
+      2131,
+      -1150,
+      24.1
+    ]
+  },
+  "vehicleService": {
+    "mechanicDiscountPercentPerLevel": 0.5,
+    "maximumMechanicDiscountPercent": 15,
+    "engineRepair": {
+      "serviceKey": "engine_repair",
+      "label": "Naprawa silnika",
+      "basePriceCents": 2500,
+      "pricePerDamagePointCents": 25,
+      "maximumPriceCents": 27500
+    }
+  },
+  "vehicleSpawn": {
+    "rotation": 0,
+    "x": 1487,
+    "y": -1739.5,
+    "z": 13.5
+  },
+  "itemCatalog": {
+    "farm_organic_spray": { "label": "Oprysk biologiczny", "price": 36000, "description": "Biologiczny preparat z kompostu, ktory zwalcza szkodniki, grzyby i zachwaszczenie na polu." },
+    "fertilizer": { "label": "Nawóz", "price": 6000, "description": "Podnosi żyzność uprawianej gleby." },
+    "seed_wheat": { "label": "Nasiona pszenicy", "price": 18000, "description": "Materiał siewny dla uprawy pszenicy." },
+    "seed_corn": { "label": "Nasiona kukurydzy", "price": 24000, "description": "Materiał siewny dla uprawy kukurydzy." },
+    "seed_tomato": { "label": "Nasiona pomidorów", "price": 31000, "description": "Materiał siewny dla uprawy pomidorów." },
+    "seed_potato": { "label": "Sadzonki ziemniaków", "price": 22000, "description": "Materiał siewny ziemniaków; najlepsze zbiory przypadają na wiosnę i jesień." },
+    "seed_strawberry": { "label": "Sadzonki truskawek", "price": 36000, "description": "Sadzonki owoców sezonowych, przetwarzanych w prasie do soków." },
+    "seed_pumpkin": { "label": "Nasiona dyni", "price": 40000, "description": "Nasiona dyni o największym plonie jesienią." },
+    "seed_carrot": { "label": "Nasiona marchwi", "price": 14000, "description": "Szybka uprawa korzeniowa; dobry plon wiosna-lato." },
+    "seed_onion": { "label": "Nasiona cebuli", "price": 17000, "description": "Uprawa do piekarni, najlepsza jesienia." },
+    "seed_grape": { "label": "Sadzonki winogron", "price": 26000, "description": "Owoce na letnie zbiory i produkcje soku." },
+    "wheat": { "label": "Pszenica", "price": 8500, "description": "Plon z farmy, przyjmowany w skupie i kontraktach." },
+    "corn": { "label": "Kukurydza", "price": 12500, "description": "Plon z farmy, przyjmowany w skupie i kontraktach." },
+    "tomato": { "label": "Pomidory", "price": 19000, "description": "Plon z farmy, przyjmowany w skupie i kontraktach.", "consumption": {"hunger": 7, "thirst": 3}},
+    "potato": { "label": "Ziemniaki", "price": 10500, "description": "Plon sezonowy, wykorzystywany w przetwórstwie farmy.", "consumption": {"hunger": 9}},
+    "strawberry": { "label": "Truskawki", "price": 22000, "description": "Delikatny owoc sezonowy do sprzedaży i produkcji soku.", "consumption": {"hunger": 6, "thirst": 5}},
+    "pumpkin": { "label": "Dynia", "price": 27000, "description": "Jesienny plon o wysokiej cenie skupu i dojrzałości.", "consumption": {"hunger": 8}},
+    "carrot": { "label": "Marchew", "price": 9000, "description": "Plon korzeniowy do sprzedazy i wypieku ciasta.", "consumption": {"hunger": 8}},
+    "onion": { "label": "Cebula", "price": 11000, "description": "Plon sezonowy dla piekarni i lokalnych restauracji.", "consumption": {"hunger": 3}},
+    "grape": { "label": "Winogrona", "price": 18500, "description": "Owoc sezonowy do jedzenia i produkcji soku.", "consumption": {"hunger": 6, "thirst": 5}},
+    "farm_flour": { "label": "M\u0105ka", "price": 19000, "description": "Produkt m\u0142yna; sk\u0142adnik wypiek\u00f3w." },
+    "farm_cornmeal": { "label": "M\u0105ka kukurydziana", "price": 23000, "description": "Produkt m\u0142yna przygotowany z kukurydzy." },
+    "farm_tomato_juice": { "label": "Sok pomidorowy", "price": 42000, "description": "Swiezy produkt prasy do sokow.", "consumption": {"hunger": 4, "thirst": 22}},
+    "farm_bread": { "label": "Chleb", "price": 52000, "description": "Wypiek z malki z wlasnego mlyna.", "consumption": {"hunger": 24}},
+    "farm_chicken_feed": { "label": "Pasza dla drobiu", "price": 15000, "description": "Mieszanka z kukurydzy do karmienia kur i owiec." },
+    "farm_cow_feed": { "label": "Pasza dla bydla", "price": 21000, "description": "Mieszanka z pszenicy do karmienia krow." },
+    "farm_egg": { "label": "Jajka", "price": 5200, "description": "Produkt hodowli kur, wykorzystywany w handlu i produkcji zywnosci." },
+    "farm_milk": { "label": "Mleko", "price": 11500, "description": "Produkt hodowli bydla, przyjmowany w skupie gospodarstwa." },
+    "farm_wool": { "label": "We\u0142na", "price": 14500, "description": "W\u0142\u00f3kno z hodowli owiec, surowiec dla dalszego rzemios\u0142a." },
+    "farm_sapling_apple": { "label": "Sadzonka jabloni", "price": 45000, "description": "Sadzonka do posadzenia na dzierzawionej parceli farmy." },
+    "farm_sapling_orange": { "label": "Sadzonka drzewa pomaranczowego", "price": 80000, "description": "Sadzonka dostepna po rozwoju gospodarstwa." },
+    "farm_apple": { "label": "Jablka", "price": 9500, "description": "Owoce z sadu, zdatne do sprzedazy i dostaw.", "consumption": {"hunger": 7, "thirst": 4}},
+    "farm_orange": { "label": "Pomarancze", "price": 13500, "description": "Owoce z dojrzalego sadu, zdatne do sprzedazy i dostaw.", "consumption": {"hunger": 6, "thirst": 6}},
+    "farm_apple_juice": { "label": "Sok jablkowy", "price": 48000, "description": "Produkt prasy do sokow z jablek z wlasnego sadu.", "consumption": {"hunger": 4, "thirst": 22}},
+    "farm_orange_juice": { "label": "Sok pomaranczowy", "price": 64000, "description": "Produkt prasy do sokow z pomaranczy z wlasnego sadu.", "consumption": {"hunger": 4, "thirst": 25}},
+    "farm_apple_pie": { "label": "Szarlotka", "price": 72000, "description": "Wypiek z owocow z sadu, przygotowany w piekarni farmy.", "consumption": {"hunger": 32}},
+    "farm_orange_jam": { "label": "Konfitura pomaranczowa", "price": 78000, "description": "Przetwor z pomaranczy, przygotowany w piekarni farmy.", "consumption": {"hunger": 18}},
+    "farm_strawberry_juice": { "label": "Sok truskawkowy", "price": 59000, "description": "Owocowy produkt prasy do sokow, zamawiany przez odbiorcow.", "consumption": {"hunger": 4, "thirst": 24}},
+    "farm_potato_crisps": { "label": "Chipsy ziemniaczane", "price": 54000, "description": "Produkt piekarni z plonow ziemniaka.", "consumption": {"hunger": 16}},
+    "farm_pumpkin_pie": { "label": "Ciasto dyniowe", "price": 82000, "description": "Jesienny wypiek z dyni, sprzedawany na gieldzie i w dostawach.", "consumption": {"hunger": 34}},
+    "farm_cheesecake": { "label": "Sernik", "price": 85000, "description": "Wypiek z mleka, jaj i maki z produkcji gospodarstwa.", "consumption": {"hunger": 36}},
+    "farm_cheese": { "label": "Ser", "price": 62000, "description": "Produkt mleczarni z mleka krowiego, wykorzystywany w dalszym przetworstwie." },
+    "farm_butter": { "label": "Maslo", "price": 54000, "description": "Produkt mleczarni wykorzystywany do wypieku ciast." },
+    "farm_cake": { "label": "Ciasto z maslem", "price": 96000, "description": "Wypiek z maki, jaj i masla z gospodarstwa.", "consumption": {"hunger": 38}},
+    "farm_cloth": { "label": "Tkanina welniana", "price": 78000, "description": "Tkanina wyprodukowana z welny w tkalni gospodarstwa." },
+    "farm_blanket": { "label": "Koc welniany", "price": 115000, "description": "Gotowy wyrob tekstylny z tkaniny i dodatkowej welny." },
+    "farm_pig_feed": { "label": "Pasza dla swin", "price": 15000, "description": "Mieszanka kukurydziana z mlyna do karmienia trzody chlewnej." },
+    "farm_goat_feed": { "label": "Pasza dla koz", "price": 14000, "description": "Pasza zbozowa do hodowli koz mlecznych." },
+    "farm_sheep_feed": { "label": "Pasza dla owiec", "price": 22000, "description": "Mieszanka kukurydzy i pszenicy z mlyna do hodowli owiec." },
+    "farm_bacon": { "label": "Boczek", "price": 25000, "description": "Produkt hodowli swin, dostepny w skupie i dostawach farmy.", "consumption": {"hunger": 15}},
+    "farm_goat_milk": { "label": "Mleko kozie", "price": 16000, "description": "Produkt hodowli koz, sprzedawany na gieldzie i w dostawach." },
+    "fish_stew": { "label": "Zupa rybna", "price": 28000, "description": "Potrawa z polowu, maki z mlyna i mleka z gospodarstwa.", "consumption": {"hunger": 32}},
+    "farm_omelette": { "label": "Omlet farmerski", "price": 80000, "description": "Cieply posilek z jaj i sera z lokalnej hodowli.", "consumption": {"hunger": 30}},
+    "farm_pancakes": { "label": "Nalesniki mleczne", "price": 62000, "description": "Porcja nalesnikow z maki, jaj i mleka z farmy.", "consumption": {"hunger": 34}},
+    "farm_apple_tart": { "label": "Tarta jablkowa", "price": 50000, "description": "Wypiek z jablek z sadu oraz skladnikow z gospodarstwa.", "consumption": {"hunger": 36}},
+    "farm_bacon_melt": { "label": "Tost z boczkiem i serem", "price": 155000, "description": "Sycacy tost z hodowlanego boczku, sera i chleba.", "consumption": {"hunger": 40}},
+    "farm_orange_smoothie": { "label": "Koktajl jablkowo-pomaranczowy", "price": 40000, "description": "Napoj z owocow sadu i mleka, uzupelnia glod i pragnienie.", "consumption": {"hunger": 10, "thirst": 28}},
+    "farm_grape_juice": { "label": "Sok winogronowy", "price": 68000, "description": "Sok z winogron wyprodukowany w prasie gospodarstwa.", "consumption": {"hunger": 5, "thirst": 30}},
+    "farm_carrot_cake": { "label": "Ciasto marchewkowe", "price": 76000, "description": "Wypiek z marchwi, maki i jaj z lokalnego gospodarstwa.", "consumption": {"hunger": 37}},
+    "farm_onion_bread": { "label": "Chleb cebulowy", "price": 61000, "description": "Chleb pieczony z cebuli i maki z gospodarstwa.", "consumption": {"hunger": 29}},
+    "farm_rabbit_feed": { "label": "Pasza dla krolikow", "price": 26000, "description": "Pasza z marchwi i pszenicy przygotowana w mlynie." },
+    "farm_rabbit_fur": { "label": "Futro krolika", "price": 21000, "description": "Surowiec hodowlany do wyrobow tekstylnych." },
+    "farm_felt_hat": { "label": "Czapka filcowa", "price": 145000, "description": "Nakrycie glowy utkane z futra i welnianej tkaniny." },
+    "seed_sunflower": { "label": "Nasiona slonecznika", "price": 22000, "description": "Letnia uprawa nasion oleistych dla prasy farmy." },
+    "seed_cotton": { "label": "Nasiona bawelny", "price": 29000, "description": "Material siewny dla uprawy wlokienniczej." },
+    "sunflower": { "label": "Slonecznik", "price": 14500, "description": "Sezonowy plon do tloczenia oleju i produkcji pieczywa.", "consumption": {"hunger": 4} },
+    "cotton": { "label": "Bawelna", "price": 17500, "description": "Wlokno uprawne dla tkalni i wytworni tekstyliow." },
+    "farm_sunflower_oil": { "label": "Olej slonecznikowy", "price": 64000, "description": "Olej z nasion slonecznika, skladnik pieczywa.", "consumption": {"hunger": 3, "thirst": 8} },
+    "farm_sunflower_bread": { "label": "Chleb slonecznikowy", "price": 88000, "description": "Pieczywo z oleju slonecznikowego i maki z farmy.", "consumption": {"hunger": 36} },
+    "farm_cotton_cloth": { "label": "Tkanina bawelniana", "price": 84000, "description": "Tkanina z bawelny wyprodukowanej na farmie." },
+    "farm_cotton_blanket": { "label": "Koc bawelniany", "price": 138000, "description": "Gotowy wyrob tekstylny z bawelny i welny." },
+    "water": {
+      "label": "Woda",
+      "price": 150,
+      "description": "Uzupełnienie zapasów"
+    },
+    "sandwich": {
+      "label": "Kanapka",
+      "price": 450,
+      "description": "Szybka przekąska"
+    },
+    "medkit": {
+      "label": "Apteczka",
+      "price": 2500,
+      "description": "Przywraca zdrowie"
+    },
+    "repairkit": {
+      "label": "Zestaw naprawczy",
+      "price": 4000,
+      "description": "Naprawia prywatne auto"
+    },
+    "phone": {
+      "label": "Smartfon",
+      "price": 30000,
+      "description": "Numer telefonu i wiadomości SMS"
+    }
+  },
+  "clothingCatalog": [
+    {
+      "model": 7,
+      "price": 80000,
+      "label": "Codzienny strój"
+    },
+    {
+      "model": 15,
+      "price": 120000,
+      "label": "Strój elegancki"
+    },
+    {
+      "model": 23,
+      "price": 95000,
+      "label": "Ubranie sportowe"
+    },
+    {
+      "model": 29,
+      "price": 75000,
+      "label": "Strój uliczny"
+    },
+    {
+      "model": 46,
+      "price": 150000,
+      "label": "Strój biznesowy"
+    },
+    {
+      "model": 60,
+      "price": 110000,
+      "label": "Kurtka skórzana"
+    }
+  ],
+  "parking": {
+    "enabled": true,
+    "interactionDistance": 6,
+    "inspectionDistance": 7,
+    "maximumSpeed": 3,
+    "maximumMinutes": 240,
+    "pricePerMinuteCents": 25,
+    "purchaseCooldownMs": 2500,
+    "meters": {
+      "downtown_ls": {
+        "label": "Centrum Los Santos",
+        "position": [1481.2, -1738.4, 13.5]
+      },
+      "market_ls": {
+        "label": "Market",
+        "position": [1811.4, -1713.1, 13.5]
+      },
+      "vinewood_ls": {
+        "label": "Vinewood",
+        "position": [1093.2, -929.6, 42.3]
+      }
+    }
+  },
+  "vehicleDealer": {
+    "purchasePrice": 500000,
+    "minModel": 400,
+    "maxModel": 611
+  },
+  "tuning": {
+    "defaultUpgradeId": 1010,
+    "repairPrice": 10000,
+    "upgradePrice": 25000,
+    "paintPrice": 50000,
+    "upgradeCatalog": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1010,
+      1025,
+      1073,
+      1074,
+      1075,
+      1076,
+      1077,
+      1078,
+      1079,
+      1080,
+      1081,
+      1082,
+      1083,
+      1084,
+      1085,
+      1086,
+      1087
+    ]
+  }
+}

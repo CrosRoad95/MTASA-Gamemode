@@ -71,45 +71,49 @@ function sendAchievementsData(player)
 	end)
 end
 
-function trackAchievementProgress(player, progressType, amount)
-	local account = getAccountForPlayer(player)
+function trackAchievementProgressForAccount(accountId, progressType, amount, player)
+	accountId = tonumber(accountId)
 	amount = math.max(1, math.floor(tonumber(amount) or 1))
-	if not account or type(progressType) ~= "string" then
+	if not accountId or type(progressType) ~= "string" then
 		return false
 	end
 
 	async(function()
 		for achievementKey, definition in pairs(RPG_CONFIG.achievements) do
 			if definition.track == progressType then
-				awaitQuery(
-					"INSERT IGNORE INTO account_achievements (account_id, achievement_key) VALUES (?, ?)",
-					account.id,
-					achievementKey
-				)
-				awaitQuery(
-					[[UPDATE account_achievements
-						SET completed_at=IF(progress+?>=? AND completed_at IS NULL, CURRENT_TIMESTAMP, completed_at),
-							progress=LEAST(progress+?, ?)
-						WHERE account_id=? AND achievement_key=? AND completed_at IS NULL]],
-					amount,
-					definition.goal,
-					amount,
-					definition.goal,
-					account.id,
-					achievementKey
-				)
-				claimAchievementReward(player, account, achievementKey, definition)
+				local result, affected = awaitQuery([[
+					INSERT INTO account_achievements (account_id,achievement_key,progress,completed_at)
+					VALUES (?,?,LEAST(?,?),IF(?=1,CURRENT_TIMESTAMP,NULL))
+					ON DUPLICATE KEY UPDATE
+					completed_at=IF(progress+VALUES(progress)>=? AND completed_at IS NULL,CURRENT_TIMESTAMP,completed_at),
+					progress=LEAST(progress+VALUES(progress),?)]],
+					accountId, achievementKey, amount, definition.goal, amount >= definition.goal and 1 or 0,
+					definition.goal, definition.goal)
+				if result ~= false then
+					if isElement(player) and tonumber(affected or 0) > 0 then
+						triggerClientEvent(player, "rpg:achievementProgress", resourceRoot,
+							achievementKey, amount, definition.goal)
+					end
+					if isElement(player) then claimAchievementReward(player, { id = accountId }, achievementKey, definition) end
+				end
 			end
-		end
-		if isElement(player) then
-			sendAchievementsData(player)
 		end
 	end)
 	return true
 end
 
+function trackAchievementProgress(player, progressType, amount)
+	local account = getAccountForPlayer(player)
+	if not account or type(progressType) ~= "string" then
+		return false
+	end
+	amount = math.max(1, math.floor(tonumber(amount) or 1))
+	trackDailyContractProgress(player, progressType, amount)
+	return trackAchievementProgressForAccount(account.id, progressType, amount, player)
+end
+
 addEventHandler("rpg:internalAction", resourceRoot, function(player, action)
-	if action == "refreshAchievements" and checkRateLimit(player, "refreshAchievements", 1000) then
+	if action == "refreshAchievements" and checkRateLimit(player, "refreshAchievements", RPG_CONFIG.gameplay.cooldownsMs.achievements) then
 		sendAchievementsData(player)
 	end
 end)

@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="style.css" />
-    <title>San Andreas RPG</title>
+    <title id="document-title">San Andreas RPG</title>
   </head>
   <body>
     <main id="app">
       <section id="auth" class="auth-shell">
         <div class="auth-card">
-          <div class="eyebrow">LOS SANTOS • ROLEPLAY</div>
-          <h1>San Andreas <span>RPG</span></h1>
+          <div id="auth-eyebrow" class="eyebrow">LOS SANTOS • ROLEPLAY</div>
+          <h1 id="auth-server-name">San Andreas RPG</h1>
           <div class="auth-tabs">
             <button id="auth-login-tab" class="auth-tab active" onclick="setAuthMode('login')">Logowanie</button>
             <button id="auth-register-tab" class="auth-tab" onclick="setAuthMode('register')">Rejestracja</button>
@@ -52,12 +52,12 @@
       <section id="player-panel" class="player-panel hidden">
         <header class="player-panel-header">
           <div>
-            <div class="eyebrow">PANEL GRACZA • F1</div>
+            <div class="eyebrow">PANEL GRACZA • <kbd data-control="player">F5</kbd></div>
             <h1 id="player-panel-name">Twoja postać</h1>
             <p class="muted">Skróty do najważniejszych informacji i systemów.</p>
           </div>
           <div class="player-panel-header-actions">
-            <button class="secondary" onclick="openDashboardPage('overview')">Otwórz dashboard · F5</button>
+            <button class="secondary" onclick="openDashboardPage('overview')">Otwórz dashboard · <kbd data-control="dashboard">F6</kbd></button>
             <button class="icon-button" onclick="closeUI()" title="Zamknij">×</button>
           </div>
         </header>
@@ -68,11 +68,15 @@
           <article class="stat-card"><div><small>FRAKCJA</small><strong id="panel-faction">Cywil</strong></div></article>
           <article class="stat-card"><div><small>PRYWATNE POJAZDY</small><strong id="panel-vehicles">0</strong></div></article>
           <article class="stat-card"><div><small>PRAWO JAZDY B</small><strong id="panel-license">Brak</strong></div></article>
+          <article class="stat-card"><div><small>GŁÓD / PRAGNIENIE</small><strong id="player-needs-label">100% / 100%</strong></div></article>
         </div>
         <div class="player-panel-actions">
           <button class="quick-card" onclick="openDashboardPage('inventory')"><span>▤</span><strong>Ekwipunek</strong><small>Sprawdź i użyj przedmiotów</small></button>
           <button class="quick-card" onclick="openDashboardPage('vehicles')"><span>▰</span><strong>Pojazdy</strong><small>Garaż, stan i giełda</small></button>
+          <button class="quick-card" onclick="openDashboardPage('properties')"><span>⌂</span><strong>Nieruchomości</strong><small>Własność, schowek i najem</small></button>
           <button class="quick-card" onclick="openDashboardPage('jobs')"><span>▣</span><strong>Prace</strong><small>Wybierz zlecenie</small></button>
+          <button class="quick-card" onclick="openDashboardPage('interactions')"><span>◉</span><strong id="roleplay-quick-title">Interakcje RP</strong><small id="roleplay-quick-description">Rozmawiaj i odgrywaj akcje lokalnie</small></button>
+          <button class="quick-card" onclick="openDashboardPage('crime')"><span>⚠</span><strong id="crime-quick-title">Napad</strong><small id="crime-quick-description">Ryzyko, alarm i pościg policyjny</small></button>
           <button class="quick-card" onclick="openDashboardPage('licenses')"><span>▱</span><strong>Licencje</strong><small>Prawo jazdy i uprawnienia</small></button>
           <button class="quick-card" onclick="openDashboardPage('factions')"><span>✚</span><strong>Frakcje</strong><small>Podania i służby publiczne</small></button>
           <button class="quick-card" onclick="openDashboardPage('help')"><span>?</span><strong>Pomoc</strong><small>Komendy i instrukcje</small></button>
@@ -86,7 +90,7 @@
             <p class="muted">Narzędzia moderacji i zarządzania serwerem.</p>
           </div>
           <div class="player-panel-header-actions">
-            <button class="secondary" onclick="openDashboardPage('overview')">Dashboard · F5</button>
+            <button class="secondary" onclick="openDashboardPage('overview')">Dashboard · <kbd data-control="dashboard">F6</kbd></button>
             <button class="icon-button" onclick="closeUI()" title="Zamknij">×</button>
           </div>
         </header>
@@ -95,9 +99,9 @@
       <section id="dashboard" class="dashboard hidden">
         <header class="topbar">
           <div class="brand">
-            <span class="brand-mark">SA</span>
+            <span id="server-mark" class="brand-mark">SA</span>
             <div>
-              <strong>San Andreas RPG</strong><small>Życie w Los Santos</small>
+              <strong id="dashboard-server-name">San Andreas RPG</strong><small id="server-subtitle">Życie w Los Santos</small>
             </div>
           </div>
           <div class="player-summary">
@@ -114,14 +118,21 @@
         </header>
         <div class="layout">
           <nav class="sidebar">
+            <button class="nav" data-page="activityHub">✦ <span>Centrum aktywności</span></button>
             <button class="nav active" data-page="overview">
               ⌂ <span>Postać</span>
             </button>
             <button class="nav" data-page="jobs">▣ <span>Prace</span></button>
+            <button id="roleplay-nav" class="nav" data-page="interactions">◉ <span id="roleplay-nav-label">Interakcje RP</span></button>
+            <button class="nav" data-page="skills">✦ <span>Umiejętności</span></button>
             <button class="nav" data-page="activities">✦ <span>Aktywności</span></button>
+            <button class="nav" data-page="farming">♧ <span>Farma</span></button>
+            <button class="nav" data-page="dailyContracts">? <span>Zlecenia dnia</span></button>
+            <button class="nav" data-page="cityProjects">✦ <span>Projekty miasta</span></button>
             <button class="nav" data-page="achievements">★ <span>Osiągnięcia</span></button>
             <button class="nav" data-page="dispatch">☎ <span>Zgłoszenia 911</span></button>
             <button class="nav" data-page="law">⚖ <span>Poszukiwani</span></button>
+            <button id="crime-nav" class="nav" data-page="crime">⚠ <span id="crime-nav-label">Napad</span></button>
             <button class="nav" data-page="inventory">
               ▤ <span>Ekwipunek</span>
             </button>
@@ -131,9 +142,13 @@
             </button>
             <button class="nav" data-page="vehicleMarket">⇄ <span>Giełda</span></button>
             <button class="nav" data-page="fuel">⛽ <span>Paliwo</span></button>
+            <button class="nav" data-page="parking">▤ <span>Parkowanie</span></button>
             <button class="nav" data-page="bank">＄ <span>Bank</span></button>
             <button class="nav" data-page="properties">⌂ <span>Nieruchomości</span></button>
             <button class="nav" data-page="organization">◈ <span>Organizacja</span></button>
+            <button class="nav" data-page="playerEvents">★ <span>Wydarzenia</span></button>
+            <button class="nav" data-page="suggestions">? <span>Propozycje</span></button>
+            <button class="nav" data-page="businesses">▣ <span>Firmy graczy</span></button>
             <button class="nav" data-page="factions">
               ✚ <span>Frakcje</span>
             </button>
@@ -146,7 +161,7 @@
               ⚙ <span>Administracja</span>
             </button>
             <div class="sidebar-hint">
-              <kbd>F1</kbd> Panel gracza<br /><kbd>F5</kbd> Dashboard<br /><kbd>P</kbd> Administracja
+              <kbd data-control="help">F1</kbd> Pomoc<br /><kbd data-control="player">F5</kbd> Panel gracza<br /><kbd data-control="dashboard">F6</kbd> Dashboard<br /><kbd data-control="admin">P</kbd> Administracja
             </div>
           </nav>
           <section class="content">
@@ -193,6 +208,13 @@
                     ><strong id="license-label">Brak</strong>
                   </div>
                 </article>
+                <article class="stat-card">
+                  <span class="stat-icon orange">♥</span>
+                  <div>
+                    <small>Głód / pragnienie</small
+                    ><strong id="needs-label">100% / 100%</strong>
+                  </div>
+                </article>
               </div>
               <div class="section-heading">
                 <div>
@@ -201,6 +223,26 @@
                 </div>
               </div>
               <div class="quick-grid">
+                <button class="quick-card" onclick="navigate('activityHub')">
+                  <span>✦</span><strong>Centrum aktywności</strong
+                  ><small>Wybierz własną ścieżkę rozgrywki</small>
+                </button>
+                <button class="quick-card" onclick="navigate('farming')">
+                  <span>♧</span><strong>Rozwijaj gospodarstwo</strong
+                  ><small>Pola, zwierzęta, przetwórstwo i handel</small>
+                </button>
+                <button class="quick-card" onclick="navigate('businesses')">
+                  <span>▣</span><strong>Dołącz do firmy</strong
+                  ><small>Zatrudnienie, sklepy i usługi graczy</small>
+                </button>
+                <button class="quick-card" onclick="navigate('playerEvents')">
+                  <span>★</span><strong>Graj ze społecznością</strong
+                  ><small>Wyścigi, derby, quizy i wydarzenia</small>
+                </button>
+                <button class="quick-card" onclick="navigate('dailyContracts')">
+                  <span>✓</span><strong>Sprawdź zlecenia dnia</strong
+                  ><small>Różne cele i dodatkowe nagrody</small>
+                </button>
                 <button class="quick-card" onclick="navigate('jobs')">
                   <span>▣</span><strong>Znajdź pracę</strong
                   ><small>9 różnych zajęć</small>
@@ -215,11 +257,38 @@
                 </button>
               </div>
             </div>
+            <div id="page-activityHub" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">TWOJE MIASTO, TWÓJ WYBÓR</div>
+                  <h2>Centrum aktywności</h2>
+                  <p class="muted">Poznaj różne sposoby gry. Każda ścieżka prowadzi do osobnego systemu i rozwija inne umiejętności.</p>
+                </div>
+                <button class="secondary" onclick="navigate('help')">Jak działa serwer?</button>
+              </div>
+              <div class="activity-hub-summary" id="activity-hub-summary"></div>
+              <article class="activity-hub-next" id="activity-hub-next"></article>
+              <div class="activity-hub-filter" role="group" aria-label="Filtr aktywności">
+                <button class="secondary active" data-hub-filter="all" onclick="setActivityHubFilter('all')">Wszystko</button>
+                <button class="secondary" data-hub-filter="work" onclick="setActivityHubFilter('work')">Praca i firmy</button>
+                <button class="secondary" data-hub-filter="world" onclick="setActivityHubFilter('world')">Świat i rozwój</button>
+                <button class="secondary" data-hub-filter="community" onclick="setActivityHubFilter('community')">Społeczność</button>
+              </div>
+              <div id="activity-hub-grid" class="cards-grid activity-hub-grid"></div>
+              <section class="content-section activity-hub-principles">
+                <div class="section-heading"><div><h3>Rozgrywka, która się łączy</h3><p class="muted">Działania w jednym systemie otwierają możliwości w kolejnych.</p></div></div>
+                <div class="activity-hub-links">
+                  <article><strong>Od pola do sklepu</strong><p>Uprawiaj i przetwarzaj plony, sprzedawaj je na giełdzie, a firmy mogą zaopatrzyć magazyn i dostarczyć towary do sklepu.</p></article>
+                  <article><strong>Od pracy do specjalizacji</strong><p>Wykonane zadania rozwijają poziomy zawodów i umiejętności, a część specjalizacji zmienia wypłaty lub szybkość pracy.</p></article>
+                  <article><strong>Od graczy dla graczy</strong><p>Firmy, wydarzenia, organizacje, rynek i wspólne projekty tworzą cele, w których liczy się współpraca całej społeczności.</p></article>
+                </div>
+              </section>
+            </div>
             <div id="page-jobs" class="page hidden">
               <div class="section-heading">
                 <div>
                   <div class="eyebrow">ZARABIAJ I ZDOBYWAJ DOŚWIADCZENIE</div>
-                  <h2>Prace dorywcze</h2>
+                  <h2>Prace i zawody</h2>
                   <p class="muted">
                     Podejdź do punktu pracy wskazanego na mapie, aby rozpocząć.
                   </p>
@@ -232,7 +301,27 @@
                   Zakończ pracę
                 </button>
               </div>
+              <div id="active-job-status" class="job-meta hidden"></div>
               <div id="jobs-list" class="cards-grid"></div>
+              <section class="content-section">
+                <div class="section-heading"><div><h3>Dwutygodniowy ranking prac</h3><p id="job-competition-period" class="muted">Wyniki są liczone osobno dla każdej pracy. Pierwsza dziesiątka otrzymuje premię w kolejnym okresie.</p></div></div>
+                <div id="job-competition-list" class="cards-grid"></div>
+              </section>
+              <section class="content-section">
+                <div class="section-heading"><div><h3>Specjalizacje zawodowe</h3><p class="muted">Doświadczenie i liczba ukończonych tras dla każdej pracy.</p></div></div>
+                <div id="job-skills-list" class="cards-grid"></div>
+              </section>
+              <section class="content-section">
+                <div class="section-heading"><div><h3>Ostatnie trasy</h3><p class="muted">Historia ukończonych, przerwanych i porzuconych prac.</p></div></div>
+                <div id="job-runs-list" class="cards-grid"></div>
+              </section>
+            </div>
+            <div id="page-skills" class="page hidden">
+              <div class="section-heading"><div><div class="eyebrow">ROZWÓJ POSTACI</div><h2>Umiejętności</h2>
+                <p class="muted">Rozwijaj specjalizacje przez wykonywanie prac, służbę frakcyjną i aktywności. Poziomy są zapisywane na koncie.</p></div></div>
+              <section><div class="section-heading"><div><h3>Prace dorywcze</h3><p class="muted">Każda praca ma osobną specjalizację.</p></div></div><div id="skill-job-list" class="cards-grid"></div></section>
+              <section><div class="section-heading"><div><h3>Frakcje</h3><p class="muted">Rozwijaj umiejętności podczas prawidłowych działań na służbie.</p></div></div><div id="skill-faction-list" class="cards-grid"></div></section>
+              <section><div class="section-heading"><div><h3>Aktywności</h3><p class="muted">Wędkarstwo, rzemiosło i regularne zlecenia mają osobny postęp.</p></div></div><div id="skill-activity-list" class="cards-grid"></div></section>
             </div>
             <div id="page-inventory" class="page hidden">
               <div class="section-heading">
@@ -261,6 +350,17 @@
                   <button class="primary" onclick="sendSms()">Wyślij SMS</button>
                 </div>
               </article>
+              <section class="phone-contacts-panel">
+                <div class="section-heading"><div><h3>Kontakty</h3><p class="muted">Zapisz numery, aby szybciej rozpocząć rozmowę SMS.</p></div></div>
+                <div class="phone-contact-form">
+                  <input id="phone-contact-number" inputmode="numeric" maxlength="12" placeholder="Numer telefonu">
+                  <input id="phone-contact-name" maxlength="32" placeholder="Nazwa kontaktu">
+                  <button class="secondary" onclick="savePhoneContactFromUi()">Zapisz kontakt</button>
+                </div>
+                <div id="phone-contacts-list" class="phone-contacts-list"></div>
+                <div class="section-heading"><div><h3>Numery blokowane</h3><p class="muted">Zablokowane numery nie dostarczą Ci SMS-ów.</p></div></div>
+                <div id="phone-blocked-list" class="phone-contacts-list"></div>
+              </section>
               <div class="section-heading"><div><h3>Ostatnie wiadomości</h3><p class="muted">Historia zawiera wysłane i odebrane SMS-y.</p></div></div>
               <div id="phone-messages" class="phone-messages"><article class="help-card"><p>Kup smartfon w sklepie 24/7, aby aktywować usługę.</p></article></div>
             </div>
@@ -305,6 +405,12 @@
                 </div>
               </div>
               <div id="vehicles-list" class="cards-grid"></div>
+              <section class="content-section">
+                <div class="section-heading"><div><div class="eyebrow">WARSZTAT</div><h3>Serwis silnika</h3>
+                  <p class="muted">Wjedź własnym autem na stanowisko mechanika przy warsztacie. Cena zalezy od uszkodzen i trafia na rachunek. Serwis w warsztacie gracza zasila firme i moze rozliczyc zmiane pracownika. Poziom aktywnego mechanika obniza koszt robocizny do 15%.</p></div>
+                  <button class="primary" onclick="send('repairCurrentVehicle')">Napraw obecne auto</button></div>
+                <div id="vehicle-service-history" class="cards-grid"><article class="help-card"><p>Historia napraw pojawi się tutaj.</p></article></div>
+              </section>
             </div>
             <div id="page-factions" class="page hidden">
               <div class="section-heading">
@@ -316,6 +422,37 @@
                   </p>
                 </div>
               </div>
+              <section id="faction-duty-panel" class="faction-duty-panel hidden">
+                <div class="faction-duty-heading"><div><div class="eyebrow">PANEL SŁUŻBY</div><h3 id="faction-duty-title">Twoja frakcja</h3><p class="muted" id="faction-duty-status">Poza służbą</p></div>
+                  <button id="faction-duty-toggle" class="primary" onclick="send('toggleFactionDuty')">Rozpocznij służbę</button></div>
+                <div class="faction-radio-controls"><input id="faction-radio-message" maxlength="180" placeholder="Wiadomość do członków na służbie">
+                  <button class="secondary" onclick="send('factionRadio',document.getElementById('faction-radio-message').value)">Wyślij przez radio</button></div>
+                <div class="faction-service-bonus">
+                  <div><div class="eyebrow">PROGRESJA TYGODNIOWA</div><strong id="faction-service-minutes">0 min służby</strong>
+                    <p id="faction-service-bonus-copy" class="muted">Premia do wypłat za działania frakcyjne.</p></div>
+                  <button class="secondary" onclick="send('refreshFactionService')">Odśwież progres</button>
+                </div>
+              </section>
+              <section id="faction-operations-panel" class="hidden">
+                <div class="section-heading">
+                  <div><div class="eyebrow">INTERWENCJE</div><h3>Osoby w pobliżu</h3>
+                    <p class="muted">Wybierz osobę, aby wykonać dostępną akcję służbową.</p></div>
+                  <button class="secondary" onclick="send('refreshFactionTargets')">Odśwież listę</button>
+                </div>
+                <div id="police-fine-controls" class="faction-radio-controls hidden">
+                  <input id="police-fine-amount" type="number" min="1" step="0.01" placeholder="Kwota mandatu w zł">
+                  <input id="police-fine-reason" maxlength="180" placeholder="Powód mandatu">
+                </div>
+                <div id="faction-targets-list" class="cards-grid"></div>
+              </section>
+              <section id="fire-incidents-panel" class="fire-incidents-panel hidden">
+                <div class="section-heading">
+                  <div><div class="eyebrow">ZGŁOSZENIA · SAFD</div><h3>Aktywne pożary</h3>
+                    <p id="fire-duty-hint" class="muted">Rozpocznij służbę, aby przyjmować zgłoszenia.</p></div>
+                  <button class="secondary" onclick="send('refreshFireIncidents')">Odśwież</button>
+                </div>
+                <div id="fire-incidents-list" class="cards-grid"></div>
+              </section>
               <div id="factions-list" class="cards-grid"></div>
             </div>
             <div id="page-shops" class="page hidden">
@@ -401,11 +538,57 @@
                 <div>
                   <div class="eyebrow">POLICJA • CENTRUM DOWODZENIA</div>
                   <h2>Lista poszukiwanych</h2>
-                  <p class="muted">Dostęp dla policjantów na służbie. Zatrzymanie: /kajdanki nick, następnie /aresztuj nick. Mandat: /mandat nick kwota powód.</p>
+                  <p class="muted">Dostęp dla policjantów na służbie. Wybierz podejrzanego z panelu interwencji, aby wyznaczyć trasę.</p>
                 </div>
                 <button class="secondary" onclick="send('refreshWanted')">Odśwież listę</button>
               </div>
               <div id="law-list" class="cards-grid"><article class="help-card"><p>Wejdź na służbę i odśwież listę.</p></article></div>
+            </div>
+            <div id="page-crime" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div id="crime-eyebrow" class="eyebrow">DZIAŁANIA NIEZGODNE Z PRAWEM</div>
+                  <h2 id="crime-title">Napad na sklep 24/7</h2>
+                  <p id="crime-description" class="muted">Podejdź do sklepu i rozpocznij napad. Zbieranie gotówki wymaga pozostania na miejscu.</p>
+                </div>
+              </div>
+              <article class="help-card crime-panel">
+                <div class="store-symbol orange">⚠</div>
+                <h3 id="crime-card-title">Ryzyko i konsekwencje</h3>
+                <p id="crime-alert-info">Alarm od razu powiadomi policję na służbie i zaznaczy miejsce na radarze.</p>
+                <p id="crime-duration-label" class="crime-requirement">Czas zbierania gotówki: 15 s</p>
+                <p id="crime-reward-label" class="crime-requirement">Możliwa zdobycz: 80,00–180,00 zł</p>
+                <p id="crime-police-requirement" class="crime-requirement">Minimalna liczba policjantów na służbie: 0</p>
+                <div id="crime-store-list" class="crime-store-list" aria-label="Punkty napadu"></div>
+                <button id="crime-start-button" class="danger" onclick="send('startStoreRobbery')">Rozpocznij napad</button>
+              </article>
+              <p id="crime-footnote" class="muted footnote">Rozpocznij pieszo przy markerze sklepu 24/7. Oddalenie się, wejście do pojazdu lub utrata przytomności przerwie akcję.</p>
+            </div>
+            <div id="page-dailyContracts" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">CODZIENNE CELE MIASTA</div>
+                  <h2>Zlecenia dnia</h2>
+                  <p class="muted">Wykonuj rotujące zadania, odbieraj wypłaty i wracaj po nowe po północy.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshDailyContracts')">Odśwież</button>
+              </div>
+              <div id="daily-contract-list" class="cards-grid">
+                <article class="help-card"><p>Wczytywanie zlece??</p></article>
+              </div>
+            </div>
+            <div id="page-cityProjects" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">WSPÓLNE CELE MIASTA</div>
+                  <h2>Projekty miasta</h2>
+                  <p class="muted">Postęp wspólnych celów rośnie dzięki pracom, farmom, firmom, służbom i wydarzeniom graczy. Wnieś własny wkład, a po osiągnięciu celu odbierz nagrodę do końca bieżącego tygodnia.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshCityProjects')">Odśwież projekty</button>
+              </div>
+              <div id="city-project-list" class="cards-grid">
+                <article class="help-card"><p>Wczytywanie projektów miasta…</p></article>
+              </div>
             </div>
             <div id="page-achievements" class="page hidden">
               <div class="section-heading">
@@ -451,12 +634,104 @@
                   <p>Materiały zdobywasz na trasach drwala i górnika. Receptury zużywają składniki z ekwipunku i wymagają wizyty przy oznaczonym warsztacie.</p>
                   <div class="job-meta"><span>Drewno: <strong id="craft-wood">0</strong></span><span>Ruda: <strong id="craft-ore">0</strong></span></div>
                   <div class="shop-control">
+                    <button class="secondary" onclick="send('craftItem','fish_stew')">Przygotuj zupe rybna - ryba, maka i mleko</button>
                     <button class="secondary" onclick="send('craftItem','fishing_rod')">Wytwórz wędkę · 3 drewna, 1 ruda</button>
                     <button class="secondary" onclick="send('craftItem','repairkit')">Wytwórz zestaw · 2 drewna, 2 rudy</button>
+                    <p class="muted">Kuchnia gospodarstwa wykorzystuje produkty zwierzece i przetwory farmy. Kucharz rozlicza zmiane za przygotowane potrawy.</p>
+                    <button class="secondary" onclick="send('craftItem','farm_omelette')">Omlet farmerski · 2 jajka, ser</button>
+                    <button class="secondary" onclick="send('craftItem','farm_pancakes')">Nalesniki · maka, jajko, mleko</button>
+                    <button class="secondary" onclick="send('craftItem','farm_apple_tart')">Tarta jablkowa · jablka, maka, jajko</button>
+                    <button class="secondary" onclick="send('craftItem','farm_bacon_melt')">Tost farmerski · boczek, ser, chleb</button>
+                    <button class="secondary" onclick="send('craftItem','farm_orange_smoothie')">Koktajl sadowy · jablko, pomarancza, mleko</button>
                   </div>
                 </article>
               </div>
               <p class="muted footnote">Łowisko i warsztat rzemieślniczy są oznaczone na mapie. Wędkę możesz zachować na kolejne połowy.</p>
+            </div>
+            <div id="page-farming" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">GOSPODARSTWO · RED COUNTY</div>
+                  <h2>Blueberry Acres</h2>
+                  <p class="muted">Dzierżawca może zaprosić do 5 osób do wspólnej pracy. Każdy pracownik używa własnych nasion i zachowuje zebrane plony.</p>
+                  <p class="muted">Plon z uprawy trafia do osoby, ktora ja zasadzila, niezaleznie od tego, kto zbiera.</p>
+                  <p class="muted">Pracownik moze uruchomic zmiane Pracownika farmy w panelu Prace. Piec czynnosci na farmie rozlicza platna zmiane.</p>
+                  <p class="muted">Dzierżaw działkę, dopasuj zasiew do pory roku i pogody, podlewaj i nawoź pole, a plony sprzedaj na rynku lub dostarcz w ramach kontraktu. Gleba bez wilgoci przez 4 godziny niszczy uprawę.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshFarming')">Odśwież farmę</button>
+              </div>
+              <div id="farm-weather" class="job-meta"><span>Wczytywanie pogody…</span></div>
+              <div class="cards-grid">
+                <article class="store-card">
+                  <h3>Uprawy i nasiona</h3>
+                  <p class="muted">Gleba i deszcz wpływają na czas wzrostu. Zbiór trafia do lokalnego magazynu.</p>
+                  <div id="farm-crops" class="business-stock-list"></div>
+                </article>
+                <article class="store-card">
+                  <h3>Twoje plony i sprzęt</h3>
+                  <p class="muted">Ceny skupu reagują na podaż w skupie oraz popyt graczy i firm na giełdzie. Rynek uwzględnia też pogodę i sezon. Traktor zwiększa zbiór i zużywa się podczas pracy.</p>
+                  <div id="farm-silo"></div>
+                  <div id="farm-storage" class="business-stock-list"></div>
+                  <div id="farm-machines" class="business-stock-list"></div>
+                </article>
+              </div>
+              <h3>Przetwórnia i łańcuch produkcji</h3>
+              <p class="muted">Zarezerwowane surowce czekają w kolejce. Gotowe wyroby odbierzesz do ekwipunku, a mąkę możesz wykorzystać później w piekarni.</p>
+              <div id="farm-buildings" class="cards-grid"></div>
+              <h3>Hodowla i gospodarstwo zwierząt</h3>
+              <p class="muted">Kup budynek i zwierzęta, przerabiaj zboże na paszę w młynie, a potem karm nią hodowlę. Po cyklu odbierz jajka, mleko lub wełnę do ekwipunku i sprzedaj albo dostarcz.</p>
+              <div id="farm-livestock" class="cards-grid"></div>
+              <h3>Gielda zwierzat</h3>
+              <p class="muted">Wystawiaj mlode zwierzeta na sprzedaz. Zwierze trafia do kupujacego dopiero po oplaceniu oferty, a sprzedawca otrzymuje pieniadze nawet offline.</p>
+              <div id="farm-animal-market" class="business-stock-list"></div>
+              <h3>Sad owocowy</h3>
+              <p class="muted">Drzewa zajmują dzierżawioną parcelę, dojrzewają dłużej niż zwykłe uprawy i dają trzy zbiory. Po ostatnim zbiorze usuń pień, aby odzyskać pole.</p>
+              <div id="farm-orchard" class="cards-grid"></div>
+              <div class="cards-grid">
+                <article class="store-card"><h3>Kolejka produkcji</h3><div id="farm-production-queue" class="business-stock-list"></div></article>
+                <article class="store-card"><h3>Produkty przetworzone</h3><div id="farm-products" class="business-stock-list"></div></article>
+              </div>
+              <h3>Zamówienia przetwórcze</h3>
+              <p class="muted">Podejmij maksymalnie dwa odbiory naraz. Dostawa płaci premię względem zwykłego skupu, ale wygasa po dwóch dniach.</p>
+              <p class="muted">Kierowca ciężarówki gospodarstwa dostaje dodatkowe 15% premii przy dostawie.</p>
+              <div id="farm-product-orders" class="cards-grid"></div>
+              <h3>Giełda produktów graczy</h3>
+              <p class="muted">Wystawiaj plony i wyroby, kupuj brakujące składniki od innych farmerów. Oferta rezerwuje towar, a sprzedawca otrzyma wypłatę także wtedy, gdy jest offline.</p>
+              <h3>Wspolne zamowienia miasta</h3>
+              <p class="muted">Kazdy farmer moze dolozyc surowce do wspolnego celu. Plon jest rozliczany z ekwipunku i silosu, a wynagrodzenie trafia do Ciebie od razu.</p>
+              <div id="farm-cooperative-orders" class="cards-grid"></div>
+              <h3>Wspolne zamowienia przetworow</h3>
+              <p class="muted">Polaczcie gotowe produkty z piekarni, mlyna, mleczarni, tkalni, sadow i hodowli. Towar jest pobierany z ekwipunku, a uczestnicy dostaja udzial w nagrodzie i doswiadczenie wspolpracy.</p>
+              <div id="farm-cooperative-product-orders" class="cards-grid"></div>
+              <div id="farm-market" class="business-stock-list"></div>
+              <h3>Tablica ekip farmy</h3>
+              <p class="muted">Znajdź gospodarstwo szukające pracowników albo rozpatrz podania do swojej ekipy. Pracownik otrzymuje wynagrodzenie z pracy dorywczej po wykonaniu wymaganej liczby czynności.</p>
+              <div id="farm-hiring-board" class="cards-grid"></div>
+              <div id="farm-hiring-applications" class="business-stock-list"></div>
+              <h3>Działki</h3>
+              <div id="farm-plots" class="cards-grid"></div>
+              <h3>Kontrakty skupu</h3>
+              <div id="farm-contracts" class="cards-grid"></div>
+            </div>
+            <div id="page-interactions" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">LOKALNA ROZGRYWKA</div>
+                  <h2 id="roleplay-title">Interakcje RP</h2>
+                  <p id="roleplay-description" class="muted">Pisz lokalnie z graczami w pobliżu. Wiadomości są widoczne w tym samym wnętrzu i wymiarze.</p>
+                </div>
+              </div>
+              <article class="help-card">
+                <label for="roleplay-message" id="roleplay-message-label">Treść wypowiedzi lub akcji</label>
+                <textarea id="roleplay-message" maxlength="180" rows="4" placeholder="Co mówi lub robi Twoja postać?"></textarea>
+                <div class="admin-buttons roleplay-actions">
+                  <button class="primary" onclick="sendRoleplayInteraction('say')">Powiedz IC</button>
+                  <button class="secondary" onclick="sendRoleplayInteraction('me')">Akcja /me</button>
+                  <button class="secondary" onclick="sendRoleplayInteraction('do')">Opis /do</button>
+                  <button class="secondary" onclick="sendRoleplayInteraction('try')">Losuj /try</button>
+                </div>
+              </article>
+              <p class="muted footnote">Wiadomości zobaczą tylko osoby w pobliżu, w tym samym wnętrzu i wymiarze. Wynik /try jest losowany po stronie serwera.</p>
             </div>
             <div id="page-help" class="page hidden">
               <div class="section-heading">
@@ -469,13 +744,23 @@
               <div class="help-grid">
                 <article class="help-card">
                   <h3>Sterowanie panelami</h3>
-                  <p><kbd>F1</kbd> Panel gracza</p>
-                  <p><kbd>F5</kbd> Dashboard</p>
-                  <p><kbd>P</kbd> Panel administratora (rangi administracyjne)</p>
-                  <p><kbd>ESC</kbd> Zamknięcie interfejsu</p>
+                  <p><kbd data-control="help">F1</kbd> Pomoc</p>
+                  <p><kbd data-control="inventory">F2</kbd> Ekwipunek</p>
+                  <p><kbd data-control="jobs">F3</kbd> Prace</p>
+                  <p><kbd data-control="vehicles">F4</kbd> Pojazdy</p>
+                  <p><kbd data-control="player">F5</kbd> Panel gracza</p>
+                  <p><kbd data-control="dashboard">F6</kbd> Dashboard</p>
+                  <p><kbd data-control="phone">F7</kbd> Telefon</p>
+                  <p><kbd data-control="vehicleLock">L</kbd> Zamknij lub otwórz najbliższe własne auto</p>
+                  <p><kbd data-control="admin">P</kbd> Panel administratora (rangi administracyjne)</p>
+                  <p><kbd data-control="close">ESC</kbd> Zamknięcie interfejsu</p>
+                  <p>Głód i pragnienie spadają podczas gry. Kup kanapkę lub wodę w sklepie 24/7 i użyj jej z ekwipunku albo komendą <code>/use sandwich</code> lub <code>/use water</code>.</p>
+                  <p>F5 → Interakcje RP: lokalne wypowiedzi IC oraz odgrywanie akcji przy użyciu panelu.</p>
+                  <p id="crime-help-text">Napad uruchomisz z panelu gracza. Alarm trafia do policjantów na służbie.</p>
                 </article>
                 <article class="help-card">
-                  <h3>Podstawowe komendy</h3>
+                  <h3>Komendy tekstowe (alternatywnie)</h3>
+                  <p>Panel F6 → Frakcje udostępnia narzędzia policji i EMS: mandaty, kajdanki, areszt oraz pomoc medyczną dla pobliskich graczy.</p>
                   <p><code>/konto</code> panel logowania lub postaci</p>
                   <p><code>/use medkit</code> użyj apteczki</p>
                   <p><code>/use repairkit</code> napraw własny pojazd</p>
@@ -483,9 +768,9 @@
                     <code>/sklep</code>, <code>/ubrania</code>,
                     <code>/warsztat</code>
                   </p>
-                  <p><code>/duty</code>, <code>/fcall wiadomość</code>, <code>/kajdanki nick</code></p>
+                  <p>F5 → Frakcje: rozpocznij służbę, użyj radia i otwórz narzędzia swojej frakcji.</p>
                   <p><code>F5 → Zgłoszenia 911</code> wyślij wezwanie do policji, straży lub pogotowia.</p>
-                  <p><code>/orginvite nick</code>, <code>/orgaccept</code>, <code>/orgleave</code></p>
+                  <p>F6 → Organizacja: utwórz ekipę, wyślij zaproszenie i dołącz do organizacji z poziomu panelu.</p>
                 </article>
                 <article class="help-card">
                   <h3>Jak zacząć?</h3>
@@ -494,6 +779,7 @@
                     bankomacie, a zakup domu rozpoczniesz przy jego wejściu.
                   </p>
                   <p>Przed zakupem pojazdu potrzebujesz kategorii B.</p>
+                  <p id="property-rental-help">F5 → Nieruchomości: wystaw lokal, najmij się u właściciela lub przedłuż umowę.</p>
                 </article>
                 <article class="help-card">
                   <h3>Pomoc administracji</h3>
@@ -540,6 +826,32 @@
                 <small id="fuel-price">Cena według konfiguracji • płatność gotówką</small>
               </div>
             </div>
+            <div id="page-parking" class="page hidden">
+              <div class="section-heading">
+                <div><div class="eyebrow">MIEJSKIE PARKINGI</div><h2>Parkowanie</h2>
+                  <p id="parking-location" class="muted">Podejdź do parkometru, aby opłacić postój lub sprawdzić pojazd.</p></div>
+                <button class="secondary" onclick="send('requestParkingPanel')">Odśwież</button>
+              </div>
+              <article class="help-card parking-ticket-card">
+                <h3 id="parking-ticket-title">Bilet parkingowy</h3>
+                <p id="parking-ticket-status" class="muted">Odczytywanie informacji o bilecie…</p>
+                <div class="purchase-action">
+                  <label for="parking-minutes">Czas postoju</label>
+                  <select id="parking-minutes" aria-label="Czas postoju">
+                    <option value="15">15 minut</option><option value="30">30 minut</option>
+                    <option value="60" selected>1 godzina</option><option value="120">2 godziny</option>
+                    <option value="240">4 godziny</option>
+                  </select>
+                  <button id="parking-purchase-button" class="primary" onclick="purchaseParkingTicket()">Kup bilet</button>
+                </div>
+                <small id="parking-price-preview" class="muted"></small>
+              </article>
+              <article id="parking-inspection-panel" class="help-card hidden">
+                <h3>Kontrola parkingu</h3><p class="muted">Kontrola sprawdza najbliższy prywatny pojazd przy parkometrze.</p>
+                <button class="secondary" onclick="send('inspectParkingVehicle')">Sprawdź najbliższy pojazd</button>
+                <p id="parking-inspection-result" class="muted"></p>
+              </article>
+            </div>
             <div id="page-bank" class="page hidden">
               <div class="section-heading">
                 <div>
@@ -566,6 +878,23 @@
                   <button class="primary" onclick="sendBankTransfer()">Wyślij przelew</button>
                 </div>
               </article>
+              <section class="bank-history-panel">
+                <div class="section-heading"><div><h3>Historia rachunku</h3><p class="muted">Ostatnie wpłaty, wypłaty, przelewy i wpływy z najmu.</p></div>
+                  <button class="secondary" onclick="send('refreshBankTransactions')">Odśwież historię</button></div>
+                <div id="bank-transactions" class="bank-transactions"></div>
+              </section>
+              <section class="bank-savings-panel">
+                <div class="section-heading"><div><h3>Cele oszczędnościowe</h3><p class="muted">Odkładaj środki na wybrane zakupy. Wpłaty są przenoszone z rachunku.</p></div>
+                  <button class="secondary" onclick="send('refreshBankSavings')">Odśwież cele</button></div>
+                <div class="bank-savings-form">
+                  <input id="bank-savings-title" maxlength="40" placeholder="Nazwa celu">
+                  <input id="bank-savings-target" type="number" min="100" step="0.01" placeholder="Kwota docelowa w zł">
+                  <button class="primary" onclick="createBankSavingsGoal()">Utwórz cel</button>
+                </div>
+                <div id="bank-savings-goals" class="bank-savings-goals"></div>
+                <div class="section-heading"><div><h3>Ostatnie wpłaty</h3></div></div>
+                <div id="bank-savings-contributions" class="bank-transactions"></div>
+              </section>
               <p class="muted footnote">Podejdź do banku lub bankomatu na mapie, aby wykonać transakcję.</p>
             </div>
             <div id="page-properties" class="page hidden">
@@ -573,20 +902,82 @@
                 <div>
                   <div class="eyebrow">WŁASNOŚĆ PRYWATNA</div>
                   <h2>Nieruchomości</h2>
-                  <p class="muted">Zakup jest możliwy po podejściu do wejścia danej nieruchomości.</p>
+                  <p id="property-page-description" class="muted">Zarządzaj własnością, najmem, schowkiem i miejscem spawnu.</p>
                 </div>
               </div>
               <div id="properties-list" class="cards-grid"></div>
+              <section id="property-access-panel" class="content-section hidden">
+                <div class="section-heading"><div><div class="eyebrow">KLUCZE DO DOMU</div><h3>Współdzielony dostęp</h3>
+                  <p class="muted">Gość może wejść do środka. Domownik może też korzystać ze wspólnego schowka.</p></div></div>
+                <div class="property-access-controls">
+                  <select id="property-access-property" aria-label="Wybierz nieruchomość"></select>
+                  <input id="property-access-username" maxlength="24" placeholder="Login gracza">
+                  <select id="property-access-level" aria-label="Poziom dostępu"><option value="guest">Gość</option><option value="resident">Domownik · schowek</option></select>
+                  <button class="primary" onclick="grantPropertyAccess()">Nadaj klucz</button>
+                </div>
+                <div id="property-access-list" class="cards-grid"></div>
+                <div class="section-heading"><div><h4>Ostatnie zmiany kluczy</h4></div></div>
+                <div id="property-access-history" class="cards-grid"></div>
+              </section>
+              <p id="property-rental-hint" class="muted footnote">Właściciel może wystawić lokal na tygodniowy najem. Opłata trafia do jego konta bankowego.</p>
+              <section id="property-storage-panel" class="property-storage-panel hidden">
+                <div class="section-heading"><div><div class="eyebrow">SCHOWEK DOMOWY</div><h3 id="property-storage-title">Schowek nieruchomości</h3><p class="muted" id="property-storage-capacity"></p></div></div>
+                <div id="property-storage-list" class="property-storage-list"></div>
+                <div class="property-storage-controls">
+                  <select id="property-storage-item" aria-label="Przedmiot"></select>
+                  <input id="property-storage-amount" type="number" min="1" step="1" value="1" aria-label="Ilość">
+                  <button class="primary" onclick="propertyStorageAction('deposit')">Odłóż do schowka</button>
+                  <button class="secondary" onclick="propertyStorageAction('withdraw')">Wyjmij ze schowka</button>
+                </div>
+                <p class="muted" id="property-storage-note"></p>
+                <div class="section-heading"><div><h4>Ostatnie zmiany w schowku</h4></div></div>
+                <div id="property-storage-history" class="cards-grid"></div>
+              </section>
             </div>
             <div id="page-organization" class="page hidden">
               <div class="section-heading">
                 <div>
                   <div class="eyebrow">EKIPA GRACZY</div>
                   <h2>Organizacja</h2>
-                  <p class="muted">Załóż organizację lub dołącz do niej po zaproszeniu lidera.</p>
+                  <p class="muted">Zarządzaj składem, wspólnym skarbcem, flotą i łącznością z panelu.</p>
                 </div>
               </div>
               <div id="organization-panel" class="help-grid"></div>
+            </div>
+            <div id="page-playerEvents" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">SPOŁECZNOŚĆ</div>
+                  <h2>Wydarzenia graczy</h2>
+                  <p class="muted">Wyścig startuje w punkcie publikacji. Zbierz się tam z co najmniej jednym innym zapisanym kierowcą w pojeździe; trasa prowadzi przez checkpointy wybranej trasy i wraca na start.</p>
+                  <p class="muted">Punkt trasy zapisuje pozycję organizatora podczas publikacji. Stań w miejscu zbiórki przed utworzeniem wydarzenia.</p>
+                  <p class="muted">Organizuj wyścigi, spotkania, konwoje i turnieje. Organizator potwierdza obecność po starcie wydarzenia; każdy uczestnik otrzymuje wtedy 30 XP specjalizacji społeczności.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshPlayerEvents')">Odśwież</button>
+              </div>
+              <div id="player-events-panel" class="help-grid"></div>
+            </div>
+            <div id="page-suggestions" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">GŁOS SPOŁECZNOŚCI</div>
+                  <h2>Propozycje graczy</h2>
+                  <p class="muted">Zgłaszaj pomysły, komentuj i głosuj. Administracja publikuje decyzje i postęp prac.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshCommunitySuggestions')">Odśwież</button>
+              </div>
+              <div id="community-suggestions-panel" class="help-grid"></div>
+            </div>
+            <div id="page-businesses" class="page hidden">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">PRACA I SPOŁECZNOŚĆ</div>
+                  <h2>Firmy graczy</h2>
+                  <p class="muted">Twórz warsztaty, ekipy transportowe, redakcje i kluby wyścigowe. Rekrutuj przez podania i zarządzaj zespołem z panelu.</p>
+                </div>
+                <button class="secondary" onclick="send('refreshBusinesses')">Odśwież</button>
+              </div>
+              <div id="businesses-panel" class="help-grid"></div>
             </div>
             <div id="page-admin" class="page hidden">
               <div class="section-heading">
@@ -600,6 +991,28 @@
                 </div>
               </div>
               <div id="admin-rank" class="admin-rank"></div>
+              <section id="runtime-metrics-panel" class="help-card hidden">
+                <div class="section-heading"><div><h3>Kondycja serwera</h3><p class="muted">PodglÄ…d liczby graczy i kolejki MySQL.</p></div>
+                  <button class="secondary" onclick="send('requestRuntimeMetrics')">OdĹ›wieĹĽ pomiar</button></div>
+                <div id="runtime-metrics" class="job-meta"><span>Oczekiwanie na pomiar</span></div>
+                <div class="runtime-history">
+                  <div class="runtime-history-label">Liczba graczy · ostatnie próbki</div>
+                  <div id="runtime-player-history" class="runtime-bars" aria-label="Historia liczby graczy"></div>
+                  <div class="runtime-history-label">Średnie opóźnienie MySQL</div>
+                  <div id="runtime-sql-history" class="runtime-bars sql-bars" aria-label="Historia opóźnienia MySQL"></div>
+                  <small id="runtime-history-caption" class="muted">Historia zapisuje próbkę co minutę.</small>
+                </div>
+              </section>
+              <section id="admin-faction-manager" class="admin-faction-manager hidden">
+                <div class="section-heading">
+                  <div><div class="eyebrow">NABÓR I CZŁONKOWIE</div><h3>Zarządzanie frakcjami</h3></div>
+                  <button class="secondary" onclick="send('adminFactionData')">Odśwież dane</button>
+                </div>
+                <div class="admin-faction-columns">
+                  <section><h3>Oczekujące podania</h3><div id="admin-faction-applications" class="cards-grid"></div></section>
+                  <section><h3>Członkowie frakcji</h3><div id="admin-faction-members" class="cards-grid"></div></section>
+                </div>
+              </section>
               <article class="help-card admin-tools">
                 <h3>Szybkie zarządzanie graczem</h3>
                 <div class="admin-form">
@@ -710,6 +1123,19 @@
         </div>
       </section>
     </main>
+    <section id="player-quiz-overlay" class="player-quiz-overlay hidden" aria-live="polite">
+      <article class="player-quiz-card">
+        <div class="eyebrow" id="player-quiz-round">Runda 1 / 5</div>
+        <h2 id="player-quiz-title">OX</h2>
+        <p id="player-quiz-prompt">Prawda czy fałsz?</p>
+        <div class="player-quiz-actions">
+          <button id="player-quiz-answer-true" class="primary" onclick="submitPlayerQuizAnswer(1)">Prawda</button>
+          <button id="player-quiz-answer-false" class="secondary" onclick="submitPlayerQuizAnswer(2)">Fałsz</button>
+        </div>
+        <strong id="player-quiz-timer" class="player-quiz-timer">Pozostało: 20 s</strong>
+        <small id="player-quiz-feedback" class="muted">Wybierz odpowiedź przed końcem czasu.</small>
+      </article>
+    </section>
     <script src="app.js"></script>
   </body>
 </html>

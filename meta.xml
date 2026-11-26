@@ -1,19 +1,33 @@
 <meta>
-    <info author="Codex" name="San Andreas RPG" type="gamemode" version="1.0.0" description="Kompletny tryb RPG z kontami, pracami, frakcjami i HTML UI." />
+    <info author="Codex" name="San Andreas RPG" type="gamemode" version="1.0.0" description="Przykładowy gamemode MTA:SA RPG w Lua: MySQL, CEF HTML GUI, prace, ekonomia, pojazdy, nieruchomości i frakcje." />
     <min_mta_version client="1.6.0-9.22771" server="1.6.0-9.22771" />
-    <script src="config.lua" type="shared" />
     <script src="api.lua" type="server" />
+    <script src="quizzes.lua" type="server" />
+    <script src="races.lua" type="server" />
+    <script src="derbies.lua" type="server" />
+    <script src="events.lua" type="server" />
+    <script src="suggestions.lua" type="server" />
+    <script src="businesses.lua" type="server" />
+    <script src="contracts.lua" type="server" />
+    <script src="cityprojects.lua" type="server" />
     <script src="law.lua" type="server" />
     <script src="progression.lua" type="server" />
+    <script src="interactions.lua" type="server" />
+    <script src="crime.lua" type="server" />
+    <script src="survival.lua" type="server" />
     <script src="social.lua" type="server" />
     <script src="activities.lua" type="server" />
+    <script src="skills.lua" type="server" />
+    <script src="farming.lua" type="server" />
     <script src="accounts.lua" type="server" />
     <script src="vehicles.lua" type="server" />
+    <script src="parking.lua" type="server" />
     <script src="jobs.lua" type="server" />
     <script src="licenses.lua" type="server" />
     <script src="shops.lua" type="server" />
     <script src="phone.lua" type="server" />
     <script src="factions.lua" type="server" />
+    <script src="fire.lua" type="server" />
     <script src="dispatch.lua" type="server" />
     <script src="administration.lua" type="server" />
     <script src="server.lua" type="server" />
@@ -21,4 +35,5 @@
     <file src="ui/index.html" />
     <file src="ui/style.css" />
     <file src="ui/app.js" />
+    <file src="config.json" download="false" />
 </meta>
